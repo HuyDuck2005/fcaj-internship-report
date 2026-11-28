@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-# Cấu hình Amazon S3 (Public Read + Lifecycle) & Amazon SES
+## Cấu hình Amazon S3 (Public Read + Lifecycle) & Amazon SES
 
 ### 1. Tạo S3 Bucket hóa đơn & mở Public Read có kiểm soát (`invoices/*`)
 - Tạo bucket `astralfood-invoices-722769295479` tại `ap-southeast-1`.

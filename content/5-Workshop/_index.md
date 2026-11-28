@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Personal Workshop: Event-Driven Order Processing & Watermarked PDF Invoicing on AWS Serverless
+## Personal Workshop: Event-Driven Order Processing & Watermarked PDF Invoicing on AWS Serverless
 
 ### Overview & Real-World Value
 This workshop is an **original, end-to-end personal implementation** designed, coded, tested, and deployed live on **AWS `ap-southeast-1` (Singapore)** for the **AstralFood** platform (zero copied template lab content). It orchestrates **6 AWS services** (**Amazon SQS + DLQ, AWS Lambda Node.js 22.x, Amazon S3, Amazon SES, Amazon CloudWatch, and AWS IAM Least Privilege**) to solve real e-commerce post-order bottlenecks:

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-# Week 3 (05/10 – 10/10/2026): Amazon EC2 & Amazon VPC Networking
+## Week 3 (05/10 – 10/10/2026): Amazon EC2 & Amazon VPC Networking
 
 ### Week 3 Objectives
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-# Tuần 7 (02/11 – 07/11/2026): Well-Architected, CloudTrail & CloudFormation
+## Tuần 7 (02/11 – 07/11/2026): Well-Architected, CloudTrail & CloudFormation
 
 ### Mục tiêu tuần 7
 

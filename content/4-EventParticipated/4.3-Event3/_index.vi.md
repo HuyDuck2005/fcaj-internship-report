@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# Bài thu hoạch: Fireside Chat with Dr. Werner Vogels (VP & CTO Amazon.com)
+## Bài thu hoạch: Fireside Chat with Dr. Werner Vogels (VP & CTO Amazon.com)
 
 ### Thông tin sự kiện
 - **Thời gian:** Thứ Sáu, ngày 02/10/2026

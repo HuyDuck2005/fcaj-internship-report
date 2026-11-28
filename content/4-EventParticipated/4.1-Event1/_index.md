@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Event Report: FCAJ Kickoff & Student Builder Gathering
+## Event Report: FCAJ Kickoff & Student Builder Gathering
 
 ### Event Details
 - **Date & Time:** Saturday, 26/09/2026

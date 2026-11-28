@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-# Week 6 (26/10 – 31/10/2026): ELB, Auto Scaling, CloudFront, Volunteering & AstralFood Kickoff
+## Week 6 (26/10 – 31/10/2026): ELB, Auto Scaling, CloudFront, Volunteering & AstralFood Kickoff
 
 ### Week 6 Objectives
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-# Tuần 10 (23/11 – 28/11/2026): Unified Lambda, Deploy thật AWS, Watermark PDF & Hợp nhất main
+## Tuần 10 (23/11 – 28/11/2026): Unified Lambda, Deploy thật AWS, Watermark PDF & Hợp nhất main
 
 ### Mục tiêu tuần 10
 

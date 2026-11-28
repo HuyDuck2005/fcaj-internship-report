@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# Tối ưu kiến trúc Event-Driven Serverless: Từ 2 Lambda tách rời sang 1 Unified Lambda với `Promise.allSettled`
+## Tối ưu kiến trúc Event-Driven Serverless: Từ 2 Lambda tách rời sang 1 Unified Lambda với `Promise.allSettled`
 
 Khi xây dựng luồng xử lý hậu kỳ cho nền tảng đặt đồ ăn **AstralFood**, mỗi đơn hàng cần thực hiện hai tác vụ độc lập: **tạo hóa đơn PDF lưu Amazon S3** và **gửi email thông báo qua Amazon SES**.
 

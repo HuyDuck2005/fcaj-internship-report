@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.5. </b> "
 ---
 
-# Event Report: Volunteering: "Smart Plushies for Children" (Amazon x Operation Smile)
+## Event Report: Volunteering: "Smart Plushies for Children" (Amazon x Operation Smile)
 
 ### Event Details
 - **Date & Time:** 13:30 – 15:30, Monday, 26/10/2026

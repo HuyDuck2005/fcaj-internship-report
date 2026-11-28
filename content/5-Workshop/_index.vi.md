@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Workshop cá nhân: Xây dựng luồng xử lý đơn hàng & Hóa đơn PDF Serverless trên AWS
+## Workshop cá nhân: Xây dựng luồng xử lý đơn hàng & Hóa đơn PDF Serverless trên AWS
 
 ### Tổng quan & Giá trị thực tế
 Workshop này là **sản phẩm cá nhân do chính em tự thiết kế, lập trình, kiểm thử và triển khai thực tế** trên tài khoản AWS vùng **`ap-southeast-1` (Singapore)** thuộc dự án **AstralFood** (không sao chép workshop mẫu). Giải pháp sử dụng **06 dịch vụ AWS** (**Amazon SQS + DLQ, AWS Lambda Node.js 22.x, Amazon S3, Amazon SES, Amazon CloudWatch và AWS IAM Least Privilege**) để giải quyết bài toán hậu kỳ đơn hàng thương mại điện tử:

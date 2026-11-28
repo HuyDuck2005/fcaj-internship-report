@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Stopping Amazon SES Sandbox Retry Loops (`MessageRejected`) & Generating Watermarked PDF Invoices with PDFKit
+## Stopping Amazon SES Sandbox Retry Loops (`MessageRejected`) & Generating Watermarked PDF Invoices with PDFKit
 
 ### 1. Separating Permanent vs. Transient Errors from CloudWatch Logs
 In SES Sandbox mode, unverified recipients like `customer@gmail.com` trigger `MessageRejected`. Returning these in `batchItemFailures` causes infinite SQS retry loops. Adding `isNonRetryableSesError(err)` logs `[SES][SKIPPED]` and returns `batchItemFailures: []`, while transient errors still retry cleanly.

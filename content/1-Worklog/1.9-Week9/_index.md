@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-# Week 9 (16/11 – 21/11/2026): TV2 Backend API Completion & AWS Student Community Day
+## Week 9 (16/11 – 21/11/2026): TV2 Backend API Completion & AWS Student Community Day
 
 ### Week 9 Objectives
 

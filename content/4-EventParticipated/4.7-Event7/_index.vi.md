@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.7. </b> "
 ---
 
-# Bài thu hoạch: AWS Student Community Day Vietnam 2026
+## Bài thu hoạch: AWS Student Community Day Vietnam 2026
 
 ### Thông tin sự kiện
 - **Thời gian:** 09:00 – 11:30, Thứ Bảy, ngày 21/11/2026

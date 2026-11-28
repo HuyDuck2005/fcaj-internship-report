@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-# Tuần 1 (21/09 – 26/09/2026): Làm quen FCAJ & Bảo mật tài khoản AWS
+## Tuần 1 (21/09 – 26/09/2026): Làm quen FCAJ & Bảo mật tài khoản AWS
 
 ### Mục tiêu tuần 1
 

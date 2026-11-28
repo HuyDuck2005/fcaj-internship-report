@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-# Event Report: Buildrathon Kickoff with CMC Global & AWS Cloud and AI Day
+## Event Report: Buildrathon Kickoff with CMC Global & AWS Cloud and AI Day
 
 ### Event Details
 - **Date & Time:** Saturday, 26/09/2026

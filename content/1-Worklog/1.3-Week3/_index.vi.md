@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-# Tuần 3 (05/10 – 10/10/2026): Amazon EC2 & Mạng riêng ảo Amazon VPC
+## Tuần 3 (05/10 – 10/10/2026): Amazon EC2 & Mạng riêng ảo Amazon VPC
 
 ### Mục tiêu tuần 3
 

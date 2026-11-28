@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.6. </b> "
 ---
 
-# Event Report: Admin & AI Engineer Sharing (The Core of Agent & Hybrid AgentCore)
+## Event Report: Admin & AI Engineer Sharing (The Core of Agent & Hybrid AgentCore)
 
 ### Event Details
 - **Date & Time:** Saturday, 14/11/2026

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-# Event Report: Fireside Chat with Dr. Werner Vogels (VP & CTO Amazon.com)
+## Event Report: Fireside Chat with Dr. Werner Vogels (VP & CTO Amazon.com)
 
 ### Event Details
 - **Date & Time:** Friday, 02/10/2026

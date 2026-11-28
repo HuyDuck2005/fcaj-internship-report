@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-# Tuần 4 (12/10 – 17/10/2026): Amazon RDS, CloudWatch & AWS Lambda cơ bản
+## Tuần 4 (12/10 – 17/10/2026): Amazon RDS, CloudWatch & AWS Lambda cơ bản
 
 ### Mục tiêu tuần 4
 

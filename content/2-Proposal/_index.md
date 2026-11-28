@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# AstralFood – Cloud-Native Order Management & AWS Serverless E-Invoice Platform
+## AstralFood – Cloud-Native Order Management & AWS Serverless E-Invoice Platform
 
 ## 1. Executive Summary
 **AstralFood** is a multi-channel food ordering and e-commerce platform deployed on **AWS Singapore (`ap-southeast-1`)** serving Customers, Merchants, and Admins. Member 2 owns the ACID Order Engine (PostgreSQL/Prisma), real-time Store Analytics, and the event-driven serverless post-order pipeline (**1 Amazon SQS Queue → 1 Unified AWS Lambda running `Promise.allSettled` → Amazon S3 Watermarked PDF Invoice & Amazon SES Email Notification**).

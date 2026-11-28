@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-# Week 10 (23/11 – 28/11/2026): Unified Lambda Refactor, Live AWS Deploy, Watermark PDF & Main Merge
+## Week 10 (23/11 – 28/11/2026): Unified Lambda Refactor, Live AWS Deploy, Watermark PDF & Main Merge
 
 ### Week 10 Objectives
 

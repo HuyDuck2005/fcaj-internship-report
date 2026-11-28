@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-# Tuần 8 (09/11 – 14/11/2026): Chuẩn hóa kiến trúc AstralFood & Chia sẻ AI AgentCore
+## Tuần 8 (09/11 – 14/11/2026): Chuẩn hóa kiến trúc AstralFood & Chia sẻ AI AgentCore
 
 ### Mục tiêu tuần 8
 

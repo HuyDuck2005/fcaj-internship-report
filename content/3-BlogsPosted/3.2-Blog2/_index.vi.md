@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3.2. </b> "
 ---
 
-# Triển khai tự động AWS Lambda, IAM Least Privilege và S3 Public Read chỉ cho `invoices/*`
+## Triển khai tự động AWS Lambda, IAM Least Privilege và S3 Public Read chỉ cho `invoices/*`
 
 Để đảm bảo mọi thành viên trong nhóm đều có thể triển khai đồng nhất trên vùng **AWS `ap-southeast-1`**, em đã chuẩn hóa kịch bản PowerShell `lambda-workers/deploy-aws.ps1` và tài liệu `lambda-workers/README.md`.
 

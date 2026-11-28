@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-# Tuần 12 (07/12 – 12/12/2026): Nghiệm thu dự án & Tổng kết kỳ thực tập FCAJ
+## Tuần 12 (07/12 – 12/12/2026): Nghiệm thu dự án & Tổng kết kỳ thực tập FCAJ
 
 ### Mục tiêu tuần 12
 

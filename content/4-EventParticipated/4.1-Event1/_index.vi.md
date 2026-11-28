@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# Bài thu hoạch: Sự kiện gặp mặt & giao lưu cộng đồng AWS FCAJ đầu kỳ
+## Bài thu hoạch: Sự kiện gặp mặt & giao lưu cộng đồng AWS FCAJ đầu kỳ
 
 ### Thông tin sự kiện
 - **Thời gian:** Thứ Bảy, ngày 26/09/2026

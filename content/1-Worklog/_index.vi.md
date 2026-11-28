@@ -15,14 +15,25 @@ Lộ trình thực tập gồm 2 giai đoạn gắn kết:
 ### Tổng hợp 12 tuần thực tập
 
 **Tuần 1 (21/09 – 26/09/2026):** [Làm quen FCAJ & Bảo mật tài khoản AWS](1.1-Week1/)
+
 **Tuần 2 (28/09 – 03/10/2026):** [Cloud Foundations, IAM & Amazon S3](1.2-Week2/)
+
 **Tuần 3 (05/10 – 10/10/2026):** [Amazon EC2 & Mạng riêng ảo Amazon VPC](1.3-Week3/)
+
 **Tuần 4 (12/10 – 17/10/2026):** [Amazon RDS, CloudWatch & AWS Lambda cơ bản](1.4-Week4/)
+
 **Tuần 5 (19/10 – 24/10/2026):** [API Gateway, Lambda, DynamoDB & Meetup Voice AI](1.5-Week5/)
+
 **Tuần 6 (26/10 – 31/10/2026):** [ELB, Auto Scaling, CloudFront, Thiện nguyện & Khởi tạo AstralFood](1.6-Week6/)
+
 **Tuần 7 (02/11 – 07/11/2026):** [Well-Architected, CloudTrail & CloudFormation](1.7-Week7/)
+
 **Tuần 8 (09/11 – 14/11/2026):** [Chuẩn hóa kiến trúc AstralFood & Chia sẻ AI AgentCore](1.8-Week8/)
+
 **Tuần 9 (16/11 – 21/11/2026):** [Hoàn thiện Backend API TV2 & AWS Student Community Day](1.9-Week9/)
+
 **Tuần 10 (23/11 – 28/11/2026):** [Unified Lambda, Deploy thật AWS, Watermark PDF & Hợp nhất main](1.10-Week10/)
+
 **Tuần 11 (30/11 – 05/12/2026):** [Kiểm thử hồi quy & QA toàn hệ thống 3 vai trò (TV1–TV2–TV3)](1.11-Week11/)
+
 **Tuần 12 (07/12 – 12/12/2026):** [Nghiệm thu dự án & Tổng kết kỳ thực tập FCAJ](1.12-Week12/)

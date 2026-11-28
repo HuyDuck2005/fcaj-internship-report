@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-# Week 5 (19/10 – 24/10/2026): API Gateway, Lambda, DynamoDB & Voice AI Meetup
+## Week 5 (19/10 – 24/10/2026): API Gateway, Lambda, DynamoDB & Voice AI Meetup
 
 ### Week 5 Objectives
 

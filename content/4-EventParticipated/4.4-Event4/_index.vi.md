@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.4. </b> "
 ---
 
-# Bài thu hoạch: Meetup kỹ thuật AWS FCAJ (Voice AI & AI Agent)
+## Bài thu hoạch: Meetup kỹ thuật AWS FCAJ (Voice AI & AI Agent)
 
 ### Thông tin sự kiện
 - **Thời gian:** 08:30, Thứ Bảy, ngày 24/10/2026

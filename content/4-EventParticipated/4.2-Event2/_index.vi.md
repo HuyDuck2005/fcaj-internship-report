@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-# Bài thu hoạch: Buildrathon Kickoff cùng CMC Global & AWS Cloud and AI Day
+## Bài thu hoạch: Buildrathon Kickoff cùng CMC Global & AWS Cloud and AI Day
 
 ### Thông tin sự kiện
 - **Thời gian:** Thứ Bảy, ngày 26/09/2026

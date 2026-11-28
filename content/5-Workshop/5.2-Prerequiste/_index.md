@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-# Prerequisites & Least-Privilege IAM Execution Role
+## Prerequisites & Least-Privilege IAM Execution Role
 
 ### 1. Requirements
 - Active AWS account in Region **`ap-southeast-1` (Singapore)** with **AWS CLI v2** configured.

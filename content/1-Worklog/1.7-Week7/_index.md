@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-# Week 7 (02/11 – 07/11/2026): Well-Architected, CloudTrail & CloudFormation
+## Week 7 (02/11 – 07/11/2026): Well-Architected, CloudTrail & CloudFormation
 
 ### Week 7 Objectives
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.7. </b> "
 ---
 
-# Event Report: AWS Student Community Day Vietnam 2026
+## Event Report: AWS Student Community Day Vietnam 2026
 
 ### Event Details
 - **Date & Time:** 09:00 – 11:30, Saturday, 21/11/2026

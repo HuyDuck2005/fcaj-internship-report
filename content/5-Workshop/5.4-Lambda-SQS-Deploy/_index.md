@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-# Deploy Unified AWS Lambda & Attach SQS Trigger
+## Deploy Unified AWS Lambda & Attach SQS Trigger
 
 ### 1. Core Handler Pattern (`index.js`: `Promise.allSettled` + `ReportBatchItemFailures`)
 ```javascript

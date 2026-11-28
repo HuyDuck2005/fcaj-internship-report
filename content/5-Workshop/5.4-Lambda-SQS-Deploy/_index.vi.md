@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-# Triển khai Unified AWS Lambda & Gắn SQS Trigger
+## Triển khai Unified AWS Lambda & Gắn SQS Trigger
 
 ### 1. Logic cốt lõi trong `index.js` (`Promise.allSettled` + `ReportBatchItemFailures`)
 ```javascript

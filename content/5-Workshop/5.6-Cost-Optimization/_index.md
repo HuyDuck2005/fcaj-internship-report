@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-# Cost Estimation (AWS Pricing Calculator) & Optimization Strategy
+## Cost Estimation (AWS Pricing Calculator) & Optimization Strategy
 
 ### 1. Detailed Monthly Cost Estimation in `ap-southeast-1` (Singapore)
 *(Modeled using **AWS Pricing Calculator** across 3 realistic workload tiers)*

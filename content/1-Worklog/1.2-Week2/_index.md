@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-# Week 2 (28/09 – 03/10/2026): Cloud Foundations, IAM & Amazon S3
+## Week 2 (28/09 – 03/10/2026): Cloud Foundations, IAM & Amazon S3
 
 ### Week 2 Objectives
 

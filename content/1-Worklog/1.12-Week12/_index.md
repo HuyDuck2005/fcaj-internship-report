@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-# Week 12 (07/12 – 12/12/2026): Project Defense & FCAJ Internship Wrap-up
+## Week 12 (07/12 – 12/12/2026): Project Defense & FCAJ Internship Wrap-up
 
 ### Week 12 Objectives
 

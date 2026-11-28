@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.4. </b> "
 ---
 
-# Event Report: AWS FCAJ Technical Meetup (Voice AI & AI Agent)
+## Event Report: AWS FCAJ Technical Meetup (Voice AI & AI Agent)
 
 ### Event Details
 - **Date & Time:** 08:30, Saturday, 24/10/2026

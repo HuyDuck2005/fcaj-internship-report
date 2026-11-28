@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.5. </b> "
 ---
 
-# Bài thu hoạch: Hoạt động thiện nguyện "Smart Plushies for Children"
+## Bài thu hoạch: Hoạt động thiện nguyện "Smart Plushies for Children"
 
 ### Thông tin sự kiện
 - **Thời gian:** 13:30 – 15:30, Thứ Hai, ngày 26/10/2026

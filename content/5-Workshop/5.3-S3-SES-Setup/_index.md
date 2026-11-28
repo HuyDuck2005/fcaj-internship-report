@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-# Amazon S3 (Scoped Public Read + Lifecycle) & Amazon SES Setup
+## Amazon S3 (Scoped Public Read + Lifecycle) & Amazon SES Setup
 
 ### 1. Create Invoice S3 Bucket & Apply Scoped Bucket Policy (`invoices/*`)
 - Create `astralfood-invoices-722769295479` in `ap-southeast-1`.

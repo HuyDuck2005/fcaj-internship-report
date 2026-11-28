@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-# Dự toán chi phí (AWS Pricing Calculator) & Chiến lược tối ưu
+## Dự toán chi phí (AWS Pricing Calculator) & Chiến lược tối ưu
 
 ### 1. Bảng dự toán chi phí chi tiết tại vùng `ap-southeast-1` (Singapore)
 *(Ước tính theo **AWS Pricing Calculator** cho 3 kịch bản tải thực tế của phân hệ Serverless TV2)*

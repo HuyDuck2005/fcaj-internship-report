@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-# Tuần 11 (30/11 – 05/12/2026): Kiểm thử hồi quy & QA toàn hệ thống 3 vai trò (TV1–TV2–TV3)
+## Tuần 11 (30/11 – 05/12/2026): Kiểm thử hồi quy & QA toàn hệ thống 3 vai trò (TV1–TV2–TV3)
 
 ### Mục tiêu tuần 11
 

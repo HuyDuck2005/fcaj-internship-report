@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-# Complete Resource Cleanup
+## Complete Resource Cleanup
 
 After completing the lab or final project defense, remove all unused resources to guarantee **$0 unintended charges**:
 

@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-# Week 1 (21/09 – 26/09/2026): FCAJ Onboarding & AWS Account Security
+## Week 1 (21/09 – 26/09/2026): FCAJ Onboarding & AWS Account Security
 
 ### Week 1 Objectives
 

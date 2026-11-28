@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-# Tuần 9 (16/11 – 21/11/2026): Hoàn thiện Backend API TV2 & AWS Student Community Day
+## Tuần 9 (16/11 – 21/11/2026): Hoàn thiện Backend API TV2 & AWS Student Community Day
 
 ### Mục tiêu tuần 9
 

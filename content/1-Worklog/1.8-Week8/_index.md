@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-# Week 8 (09/11 – 14/11/2026): AstralFood Architecture Alignment & AI AgentCore Session
+## Week 8 (09/11 – 14/11/2026): AstralFood Architecture Alignment & AI AgentCore Session
 
 ### Week 8 Objectives
 

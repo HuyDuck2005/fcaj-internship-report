@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-# Chặn vòng lặp retry Amazon SES Sandbox (`MessageRejected`) và tạo hóa đơn PDF có Watermark bằng PDFKit
+## Chặn vòng lặp retry Amazon SES Sandbox (`MessageRejected`) và tạo hóa đơn PDF có Watermark bằng PDFKit
 
 ### 1. Bài học từ CloudWatch Logs: Phân loại lỗi tạm thời vs lỗi cố định
 Khi chạy thật trên AWS, các đơn thử nghiệm cũ gửi tới địa chỉ `customer@gmail.com` (chưa xác minh trong SES Sandbox) bị SES trả lỗi `MessageRejected`. Nếu đẩy lỗi này vào `batchItemFailures`, SQS sẽ retry lặp lại vô hạn.

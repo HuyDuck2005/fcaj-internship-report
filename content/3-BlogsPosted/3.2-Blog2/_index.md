@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3.2. </b> "
 ---
 
-# Automated AWS Lambda Deployment, Least-Privilege IAM & Scoped S3 Public Read (`invoices/*`)
+## Automated AWS Lambda Deployment, Least-Privilege IAM & Scoped S3 Public Read (`invoices/*`)
 
 To keep deployments reproducible on **AWS `ap-southeast-1`**, I authored `lambda-workers/deploy-aws.ps1` and `lambda-workers/README.md`.
 

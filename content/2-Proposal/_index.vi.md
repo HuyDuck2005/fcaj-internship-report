@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# AstralFood – Hệ thống Quản lý Đơn hàng & Hóa đơn Serverless trên AWS
+## AstralFood – Hệ thống Quản lý Đơn hàng & Hóa đơn Serverless trên AWS
 
 ## 1. Tóm tắt điều hành
 **AstralFood** là nền tảng đặt đồ ăn trực tuyến và thương mại điện tử đa kênh được xây dựng theo kiến trúc Cloud-Native trên vùng **AWS `ap-southeast-1` (Singapore)**, phục vụ ba nhóm người dùng: Khách hàng, Chủ quán và Quản trị viên. Trong phạm vi phân hệ Thành viên 2, giải pháp tập trung xây dựng Order Engine chuẩn giao dịch **ACID (PostgreSQL/Prisma)**, dịch vụ thống kê doanh thu thời gian thực và luồng xử lý hậu kỳ không máy chủ (**1 Amazon SQS Queue → 1 AWS Lambda hợp nhất chạy song song `Promise.allSettled` → Amazon S3 xuất hóa đơn PDF có Watermark & Amazon SES gửi email tự động**).

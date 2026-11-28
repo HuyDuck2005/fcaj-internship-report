@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# Optimizing Event-Driven Serverless: From 2 Separate Lambdas to 1 Unified Lambda with `Promise.allSettled`
+## Optimizing Event-Driven Serverless: From 2 Separate Lambdas to 1 Unified Lambda with `Promise.allSettled`
 
 In **AstralFood**, each order triggers two independent background tasks: **generating a PDF invoice to Amazon S3** and **sending an HTML email via Amazon SES**.
 

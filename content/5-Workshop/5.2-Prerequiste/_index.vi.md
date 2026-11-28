@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-# Chuẩn bị môi trường & Phân quyền IAM Least Privilege
+## Chuẩn bị môi trường & Phân quyền IAM Least Privilege
 
 ### 1. Yêu cầu trước khi thực hành
 - Tài khoản AWS đang hoạt động tại Region **`ap-southeast-1` (Singapore)** và **AWS CLI v2** đã cấu hình.

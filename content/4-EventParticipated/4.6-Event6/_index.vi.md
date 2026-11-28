@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 4.6. </b> "
 ---
 
-# Bài thu hoạch: Buổi chia sẻ chuyên môn Admin & Kỹ sư AI (AgentCore & MCP)
+## Bài thu hoạch: Buổi chia sẻ chuyên môn Admin & Kỹ sư AI (AgentCore & MCP)
 
 ### Thông tin sự kiện
 - **Thời gian:** Thứ Bảy, ngày 14/11/2026

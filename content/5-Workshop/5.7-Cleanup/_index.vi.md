@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-# Dọn dẹp tài nguyên triệt để (Clean-up)
+## Dọn dẹp tài nguyên triệt để (Clean-up)
 
 Sau khi hoàn tất thực hành, kiểm thử hoặc nghiệm thu để bảo đảm **0 USD chi phí phát sinh ngoài ý muốn**:
 
