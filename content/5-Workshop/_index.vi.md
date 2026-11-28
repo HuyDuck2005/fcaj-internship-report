@@ -14,10 +14,16 @@ Workshop này là **sản phẩm cá nhân do chính em tự thiết kế, lập
 - **Xử lý song song an toàn:** Một hàm AWS Lambda hợp nhất (`astralfood-order-processor`) chạy đồng thời tạo hóa đơn PDF A4 Solar Starburst có Watermark lên S3 và gửi email HTML 6 trạng thái qua SES bằng `Promise.allSettled` + `ReportBatchItemFailures`.
 - **Chịu lỗi thông minh & tối ưu chi phí:** Bỏ qua lỗi cố định SES Sandbox `MessageRejected` tránh lặp retry vô hạn, thiết lập S3 Lifecycle tối ưu chi phí lưu trữ và giám sát bằng CloudWatch Alarms.
 
-### Minh chứng sản phẩm chạy thực tế (Live Demo)
+### Minh chứng sản phẩm chạy thực tế (Live Demo & Video)
 - **Web Production (CloudFront):** <https://dl2uzojz50nh6.cloudfront.net>
 - **Link hóa đơn PDF Watermark sống trên S3 (HTTP 200, 6.516 bytes):** <https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf>
 - **Mã nguồn dự án:** <https://github.com/KiroYHR/astral-food/tree/main/lambda-workers/order-processor>
+- **Video Demo thực tế (MP4):** [Tải xuống Video Demo](/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
+
+<video controls width="100%" style="max-width:860px;border-radius:10px;border:1px solid #d1d5db;margin:10px 0 18px 0;">
+  <source src="/videos/AstralFood_Live_Demo_VuHuyDuc.mp4" type="video/mp4">
+  Trình duyệt không hỗ trợ phát video trực tiếp. Vui lòng tải về tại liên kết phía trên.
+</video>
 
 ### Tệp đính kèm & Script triển khai (Attachments)
 | Tệp đính kèm | Mô tả | Tải xuống |

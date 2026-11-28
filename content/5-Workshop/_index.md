@@ -14,10 +14,16 @@ This workshop is an **original, end-to-end personal implementation** designed, c
 - **Parallel Isolated Execution:** A single unified AWS Lambda (`astralfood-order-processor`) runs watermarked Solar Starburst PDF generation (S3) and 6-state XSS-safe HTML email delivery (SES) concurrently via `Promise.allSettled` + `ReportBatchItemFailures`.
 - **Smart Fault Tolerance & Cost Control:** Skips permanent SES Sandbox `MessageRejected` errors to stop infinite retries, applies S3 Lifecycle tiering, and monitors health via CloudWatch Alarms.
 
-### Live Production Demo & Verification Proof
+### Live Production Demo & Video Proof
 - **Live Web App (CloudFront):** <https://dl2uzojz50nh6.cloudfront.net>
 - **Live Watermarked PDF Invoice on S3 (HTTP 200, 6,516 bytes):** <https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf>
 - **Source Code:** <https://github.com/KiroYHR/astral-food/tree/main/lambda-workers/order-processor>
+- **Live Demo Recording (MP4):** [Download Demo Video](/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
+
+<video controls width="100%" style="max-width:860px;border-radius:10px;border:1px solid #d1d5db;margin:10px 0 18px 0;">
+  <source src="/videos/AstralFood_Live_Demo_VuHuyDuc.mp4" type="video/mp4">
+  Your browser does not support inline video playback. Please download the MP4 above.
+</video>
 
 ### Downloadable Attachments & IaC Files
 | Attachment | Description | Download |

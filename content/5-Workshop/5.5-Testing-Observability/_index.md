@@ -8,9 +8,14 @@ pre: " <b> 5.5. </b> "
 
 ## End-to-End Testing, CloudWatch Alarms & Troubleshooting
 
-### 1. Live `COMPLETED` Order Verification & Production Proof
+### 1. Live `COMPLETED` Order Verification & Demo Video
 - **Live Production Web App:** <https://dl2uzojz50nh6.cloudfront.net>
 - **Live Public Watermarked PDF Invoice (HTTP 200):** <https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf>
+- **Live Demo Video:** [Watch / Download AstralFood_Live_Demo_VuHuyDuc.mp4](/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
+
+<video controls width="100%" style="max-width:860px;border-radius:10px;border:1px solid #d1d5db;margin:10px 0 16px 0;">
+  <source src="/videos/AstralFood_Live_Demo_VuHuyDuc.mp4" type="video/mp4">
+</video>
 
 ```bash
 curl -I https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf

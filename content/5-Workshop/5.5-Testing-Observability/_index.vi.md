@@ -8,9 +8,14 @@ pre: " <b> 5.5. </b> "
 
 ## Kiểm thử End-to-End, Giám sát CloudWatch Alarms & Troubleshooting
 
-### 1. Kiểm chứng thực tế đơn hoàn tất (`COMPLETED`) & Live Demo
+### 1. Kiểm chứng thực tế đơn hoàn tất (`COMPLETED`) & Video Demo
 - **Ứng dụng Production:** <https://dl2uzojz50nh6.cloudfront.net>
 - **Hóa đơn PDF sống trên S3 (HTTP 200):** <https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf>
+- **Video Demo thực tế:** [Xem / Tải AstralFood_Live_Demo_VuHuyDuc.mp4](/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
+
+<video controls width="100%" style="max-width:860px;border-radius:10px;border:1px solid #d1d5db;margin:10px 0 16px 0;">
+  <source src="/videos/AstralFood_Live_Demo_VuHuyDuc.mp4" type="video/mp4">
+</video>
 
 ```bash
 curl -I https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf
