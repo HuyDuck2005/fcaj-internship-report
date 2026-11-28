@@ -1,5 +1,5 @@
 ---
-title: "Event 5: Hoạt động thiện nguyện "Smart Plushies for Children""
+title: "Event 5: Hoạt động thiện nguyện \"Smart Plushies for Children\""
 date: 2026-11-27
 weight: 5
 chapter: false

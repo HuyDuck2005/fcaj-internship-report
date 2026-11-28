@@ -1,5 +1,5 @@
 ---
-title: "Event 5: Volunteering: "Smart Plushies for Children" (Amazon x Operation Smile)"
+title: "Event 5: Volunteering: \"Smart Plushies for Children\" (Amazon x Operation Smile)"
 date: 2026-11-27
 weight: 5
 chapter: false
