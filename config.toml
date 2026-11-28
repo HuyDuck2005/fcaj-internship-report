@@ -1,6 +1,6 @@
-baseURL = "https://HuyDuck2005.github.io/fcaj-internship-report/"
-relativeURLs = true
-canonifyURLs = false
+baseURL = "https://huyduck2005.github.io/fcaj-internship-report/"
+relativeURLs = false
+canonifyURLs = true
 defaultContentLanguage = "vi"
 
 theme = "hugo-theme-learn"
