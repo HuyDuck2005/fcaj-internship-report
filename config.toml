@@ -1,0 +1,70 @@
+baseURL = "https://HuyDuck2005.github.io/fcaj-internship-report/"
+relativeURLs = true
+canonifyURLs = false
+defaultContentLanguage = "vi"
+
+theme = "hugo-theme-learn"
+
+[outputs]
+home = [ "HTML", "RSS", "JSON" ]
+
+[params]
+  themeVariant = "workshop"
+  editURL = ""
+  description = "First Cloud AI Journey (FCAJ) Internship Report - Vu Huy Duc (2302700303) - AstralFood Serverless on AWS"
+  author = "vuhuyduc1234dn@gmail.com"
+  showVisitedLinks = true
+  disableBreadcrumb = false
+  disableNextPrev = false
+
+[Languages]
+[Languages.vi]
+title = "Báo cáo thực tập FCAJ – Vũ Huy Đức"
+weight = 1
+languageName = "Tiếng Việt"
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> Kho mã nguồn AstralFood"
+identifier = "AstralFood GitHub"
+url = "https://github.com/KiroYHR/astral-food"
+weight = 10
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS First Cloud Journey"
+identifier = "AWS Study Group"
+url = "https://github.com/aws-samples/AWS-FIRST-CLOUD-JOURNEY"
+weight = 20
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 30
+
+[Languages.en]
+title = "FCAJ Internship Report – Vu Huy Duc"
+weight = 2
+languageName = "English"
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> AstralFood GitHub Repo"
+identifier = "AstralFood GitHub"
+url = "https://github.com/KiroYHR/astral-food"
+weight = 10
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS First Cloud Journey"
+identifier = "AWS Study Group"
+url = "https://github.com/aws-samples/AWS-FIRST-CLOUD-JOURNEY"
+weight = 20
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 30
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
