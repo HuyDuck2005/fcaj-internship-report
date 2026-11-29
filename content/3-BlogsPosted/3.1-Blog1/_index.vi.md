@@ -19,4 +19,5 @@ Khi xây dựng luồng xử lý hậu kỳ cho nền tảng đặt đồ ăn **
 - Dùng `Promise.allSettled([processInvoice(orderData), processNotification(orderData)])` để hai tác vụ chạy song song và cô lập lỗi: nếu một nhánh lỗi tạm thời, nhánh còn lại vẫn hoàn tất.
 - Bật **Report batch item failures** trên SQS Trigger để chỉ trả `itemIdentifier` của đúng bản ghi gặp lỗi tạm thời.
 
+- **Bài đăng đã duyệt trên AWS Study Group Vietnam:** <https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/>
 - **Tài liệu gốc trong dự án:** `docs/BAO_CAO_KIEN_TRUC_SERVERLESS_TV2.md` tại <https://github.com/KiroYHR/astral-food>

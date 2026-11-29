@@ -16,4 +16,5 @@ Amazon SQS uses a *Competing Consumers* model where each message is delivered to
 ### Unified Solution with `Promise.allSettled` & `ReportBatchItemFailures`
 - Consolidated into one Lambda (`astralfood-order-processor`, Node.js 22.x) with modular `normalizeOrder.js`, `invoiceService.js`, and `notificationService.js`.
 - Executed both tasks in parallel via `Promise.allSettled` so transient failures in one branch never block the other, combined with SQS `ReportBatchItemFailures`.
+- **Published & Approved Post on AWS Study Group Vietnam:** <https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/>
 - **Source document:** `docs/BAO_CAO_KIEN_TRUC_SERVERLESS_TV2.md` at <https://github.com/KiroYHR/astral-food>
