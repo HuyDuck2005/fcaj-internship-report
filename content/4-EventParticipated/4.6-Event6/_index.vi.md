@@ -21,4 +21,6 @@ Chuyên đề "The Core of Agent" (vòng lặp suy luận và điều phối cô
 Hiểu cách thiết kế AI Agent kết nối an toàn hạ tầng on-premises với Cloud và vai trò sống còn của Observability.
 
 ### Hình ảnh minh chứng
+![Check-in tham dự buổi chia sẻ chuyên môn ngày 14/11/2026 tại 26F Bitexco](/images/events/event6-1411-checkin.jpg)
+
 ![Buổi chia sẻ chuyên môn Admin & Kỹ sư AI (AgentCore & MCP)](/images/events/event6-1411.jpg)

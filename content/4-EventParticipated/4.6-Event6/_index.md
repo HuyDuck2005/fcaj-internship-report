@@ -21,4 +21,6 @@ Covered "The Core of Agent" (agent loop & tool orchestration) and "Hybrid design
 Understood secure hybrid on-prem/cloud AI Agent architecture and end-to-end observability.
 
 ### Event Photos
+![Personal check-in at the 14/11/2026 technical sharing session (26F Bitexco Financial Tower)](/images/events/event6-1411-checkin.jpg)
+
 ![Admin & AI Engineer Sharing (The Core of Agent & Hybrid AgentCore)](/images/events/event6-1411.jpg)
