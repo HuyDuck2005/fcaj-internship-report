@@ -1,0 +1,37 @@
+<style>
+/* Balanced, clean image sizing across report pages */
+#body-inner img {
+  display: block;
+  margin: 1.1rem auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  height: auto;
+}
+
+/* Event photos: neat, comfortable viewport fit */
+#body-inner img[src*="/images/events/"] {
+  max-width: min(100%, 680px);
+  max-height: 460px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Architecture & lifecycle diagrams: wider so labels stay crisp */
+#body-inner img[src*="/images/proposal/architecture-"],
+#body-inner img[src*="/images/proposal/order-lifecycle"] {
+  max-width: min(100%, 900px);
+  width: auto;
+}
+
+/* Watermarked invoice preview: portrait A4 balanced size */
+#body-inner img[src*="invoice-watermark-preview"] {
+  max-width: min(100%, 520px);
+  width: auto;
+}
+
+/* Keep author portrait compact & circular */
+#body-inner img[src*="avatar.png"] {
+  max-width: 150px;
+  border-radius: 50%;
+}
+</style>
