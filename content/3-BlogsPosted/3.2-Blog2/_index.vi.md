@@ -12,6 +12,6 @@ pre: " <b> 3.2. </b> "
 
 ### Các điểm bảo mật trọng tâm
 - **IAM Execution Role tối thiểu (`astralfood-order-processor-role`):** Chỉ cấp 3 nhóm quyền cần thiết (`sqs:ReceiveMessage/DeleteMessage/GetQueueAttributes`, `s3:PutObject` trên `invoices/*`, `ses:SendEmail`), không lưu cứng Access Key trong Lambda.
-- **Mở S3 Public Read có kiểm soát:** Giữ khóa toàn bộ ACL (`BlockPublicAcls=true`, `IgnorePublicAcls=true`), chỉ mở Bucket Policy `PublicReadInvoicesOnly` cho phép `s3:GetObject` duy nhất trên `arn:aws:s3:::astralfood-invoices-722769295479/invoices/*` — giúp khách hàng mở link hóa đơn PDF đạt **HTTP 200** mà không lộ toàn bộ bucket.
+- **Mở S3 Public Read có kiểm soát:** Giữ khóa toàn bộ ACL (`BlockPublicAcls=true`, `IgnorePublicAcls=true`), chỉ mở Bucket Policy `PublicReadInvoicesOnly` cho phép `s3:GetObject` duy nhất trên `arn:aws:s3:::astralfood-invoices-<account-id>/invoices/*` — giúp khách hàng mở link hóa đơn PDF đạt **HTTP 200** mà không lộ toàn bộ bucket.
 
 - **Tài liệu & kịch bản gốc:** `lambda-workers/README.md` và `lambda-workers/deploy-aws.ps1` tại <https://github.com/KiroYHR/astral-food>

@@ -22,7 +22,9 @@ My personal Workshop and production module solves post-order latency, invoice re
 ## 3. Live Production, Community Blog & Verification Proof
 - **Live Internship Report Website (GitHub Pages):** <https://huyduck2005.github.io/fcaj-internship-report/>
 - **Live Web App (CloudFront):** <https://dl2uzojz50nh6.cloudfront.net>
-- **Approved AWS Study Group VN Blog Post:** <https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/>
+- **Approved AWS Study Group VN Blog Posts (Personal):**
+  1. *SQS + Lambda + SES Sandbox (3 Serverless Pitfalls):* <https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/>
+  2. *AWS Cost Optimization (5 Credit Traps & Serverless < $1/month):* <https://www.facebook.com/share/p/1CmeH7PhbR/>
 - **Source Code Repository (`main` `29defa8`):** <https://github.com/KiroYHR/astral-food>
 - **Automated Tests:** Backend TV2 Integration `15/15 PASS`, Lambda Unit Tests `5/5 PASS`, TypeScript `0 errors`.
 - **Architecture Diagram XML & Demo Video:** `astralfood-architecture.xml` and `AstralFood_Live_Demo_VuHuyDuc.mp4` (included in this submission folder).
