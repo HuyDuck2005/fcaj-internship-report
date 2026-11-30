@@ -114,6 +114,7 @@
         <mxCell id="e11" value="PutObject PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7AA116;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="s3-inv"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="e12" value="SendEmail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DD344C;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="ses"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="e13" value="Least Privilege Role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;strokeWidth=1.2;" edge="1" parent="aws-cloud" source="iam" target="lambda"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" value="Direct Upload (PUT – Presigned URL)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#ED7100;fontColor=#ED7100;strokeWidth=1.5;" edge="1" parent="1" source="users" target="s3-fe"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="60" y="65" /><mxPoint x="519" y="65" /></Array></mxGeometry></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
