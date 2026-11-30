@@ -1,9 +1,9 @@
 ---
-title: "Bài viết 5 (Nhóm GDTW – TV3): 5 bài học đưa Multi-Tenant Frontend lên AWS"
-date: 2026-11-30
-weight: 5
+title: "Bài viết 4 (TV3 – Hà Quang Huy): 5 bài học đưa Multi-Tenant Frontend lên AWS"
+date: 2026-11-28
+weight: 4
 chapter: false
-pre: " <b> 3.5. </b> "
+pre: " <b> 3.4. </b> "
 ---
 
 ## Từ Local Mock lên Production AWS (S3 + CloudFront + WAF + SES + SQS/Lambda): 5 bài học thực tế khi làm nền tảng Multi-Tenant

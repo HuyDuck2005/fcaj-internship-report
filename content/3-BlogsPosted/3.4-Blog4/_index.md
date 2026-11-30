@@ -1,9 +1,9 @@
 ---
-title: "Article 5 (Team GDTW – TV3): 5 Lessons Deploying a Multi-Tenant SPA on AWS"
-date: 2026-11-30
-weight: 5
+title: "Article 4 (TV3 – Ha Quang Huy): 5 Lessons Deploying a Multi-Tenant SPA on AWS"
+date: 2026-11-28
+weight: 4
 chapter: false
-pre: " <b> 3.5. </b> "
+pre: " <b> 3.4. </b> "
 ---
 
 ## From Local Mock to Production AWS (S3 + CloudFront + WAF + SES + SQS/Lambda): 5 Real-World Lessons Building a Multi-Tenant Platform
