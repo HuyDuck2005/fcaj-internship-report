@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Workshop"
 date: 2026-11-28
 weight: 5
@@ -20,7 +20,7 @@ This workshop is an **original, end-to-end personal implementation** designed, c
 - **Source Code:** <https://github.com/KiroYHR/astral-food/tree/main/lambda-workers/order-processor>
 - **Live Demo Recording (MP4):** [Download Demo Video](/videos/AstralFood_Live_Demo_VuHuyDuc.mp4)
 
-<video controls poster="/images/proposal/architecture-serverless.png" width="100%" style="max-width:860px;border-radius:10px;border:1px solid #d1d5db;margin:10px 0 18px 0;">
+<video controls poster="/fcaj-internship-report/images/proposal/architecture-serverless.png" width="100%" style="max-width:860px;border-radius:10px;border:1px solid #d1d5db;margin:10px 0 18px 0;">
   <source src="/videos/AstralFood_Live_Demo_VuHuyDuc.mp4" type="video/mp4">
   Your browser does not support inline video playback. Please download the MP4 above.
 </video>

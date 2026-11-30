@@ -31,7 +31,7 @@ chapter: false
 ### Minh chứng sản phẩm chạy thực tế (Live Demo & Repository)
 - **Website Production (AWS CloudFront):** <https://dl2uzojz50nh6.cloudfront.net>
 - **Hóa đơn PDF Watermark sống trên Amazon S3 (HTTP 200):** <https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf>
-- **Kho mã nguồn GitHub (`main` – 24 Pull Requests):** <https://github.com/KiroYHR/astral-food>
+- **Kho mã nguồn GitHub (`main` – 29 Pull Requests):** <https://github.com/KiroYHR/astral-food>
 
 ### Nội dung báo cáo
 
