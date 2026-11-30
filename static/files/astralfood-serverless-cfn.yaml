@@ -1,4 +1,4 @@
-AWSTemplateFormatVersion: '2010-09-09'
+﻿AWSTemplateFormatVersion: '2010-09-09'
 Description: AstralFood Event-Driven Serverless Order Pipeline (SQS -> Unified Lambda -> S3 Invoices + SES)
 
 Parameters:
@@ -8,7 +8,7 @@ Parameters:
     Description: Verified Amazon SES sender email identity in ap-southeast-1
   InvoiceBucketName:
     Type: String
-    Default: astralfood-invoices-722769295479
+    Default: astralfood-invoices-<ACCOUNT_ID>
     Description: Globally unique S3 bucket name for generated PDF invoices
 
 Resources:

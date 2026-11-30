@@ -1,4 +1,4 @@
-{
+﻿{
   "Version": "2012-10-17",
   "Statement": [
     {
@@ -9,7 +9,7 @@
         "sqs:DeleteMessage",
         "sqs:GetQueueAttributes"
       ],
-      "Resource": "arn:aws:sqs:ap-southeast-1:722769295479:astralfood-orders-queue"
+      "Resource": "arn:aws:sqs:ap-southeast-1:<ACCOUNT_ID>:astralfood-orders-queue"
     },
     {
       "Sid": "UploadInvoicePdfOnly",
@@ -17,7 +17,7 @@
       "Action": [
         "s3:PutObject"
       ],
-      "Resource": "arn:aws:s3:::astralfood-invoices-722769295479/invoices/*"
+      "Resource": "arn:aws:s3:::astralfood-invoices-<ACCOUNT_ID>/invoices/*"
     },
     {
       "Sid": "SendOrderNotificationEmail",
