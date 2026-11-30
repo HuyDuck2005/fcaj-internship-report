@@ -68,7 +68,10 @@ We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture*
 
 ## 5. Cost
 
-Modeled using **AWS Pricing Calculator** for region **`ap-southeast-1` (Singapore)** across realistic order volumes (Serverless post-order pipeline, excluding core EC2/RDS compute):
+Modeled using **AWS Pricing Calculator** for region **`ap-southeast-1` (Singapore)**:
+
+- **Full Production Stack (EC2 `t3.micro` + RDS `db.t4g.micro` + CloudFront + AWS WAF Free Plan `$0` + S3 + SQS + Lambda + SES + CloudWatch):** **`~$0.00 – $0.20 / month`** under AWS Free Tier, and **`~$24.30 / month`** Post-Free-Tier (saving `$32.85/mo` by avoiding a NAT Gateway and `$18.40/mo` by using CloudFront Custom Origin instead of an ALB).
+- **Serverless Post-Order Pipeline Breakdown (across order volumes):**
 
 | AWS Service (`ap-southeast-1`) | Intern / Dev Tier (5,000 orders/mo) | Startup Tier (50,000 orders/mo) | Scale Tier (500,000 orders/mo) |
 | :--- | :---: | :---: | :---: |
