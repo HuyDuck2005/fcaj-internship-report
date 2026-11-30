@@ -1,7 +1,11 @@
 # AstralFood – Cloud-Native Food Ordering & Event-Driven Serverless Order Processing on AWS
 
-- **Team / Project:** AstralFood (AWS `ap-southeast-1` – Singapore)
-- **Author (Member 2 – TV2):** Vũ Huy Đức (MSSV: `2302700303`, Email: `vuhuyduc1234dn@gmail.com`, University: UMT – SE)
+- **Team Name (Registered on FCAJ Portal):** `GDTW`
+- **Project:** AstralFood (AWS `ap-southeast-1` – Singapore)
+- **Team Members (3):**
+  - **Vũ Huy Đức** *(Group Leader / Member 2 – TV2: Order Engine, Analytics & AWS Serverless Pipeline)* — MSSV: `2302700303`, Email: `vuhuyduc1234dn@gmail.com`
+  - **Trần Lê Gia Huy** *(Member 1 – TV1: Core Backend EC2, RDS PostgreSQL, CloudFront HTTPS & Security)*
+  - **Hà Quang Huy** *(Member 3 – TV3: Multi-Tenant Frontend React, S3/CloudFront CDN & WAF)*
 - **Live Workshop & Report (Bilingual EN/VI):** https://huyduck2005.github.io/fcaj-internship-report/
 - **Live Production Web App (CloudFront):** https://dl2uzojz50nh6.cloudfront.net
 - **Source Code Repository:** https://github.com/KiroYHR/astral-food
