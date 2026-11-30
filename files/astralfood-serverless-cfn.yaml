@@ -1,0 +1,126 @@
+﻿AWSTemplateFormatVersion: '2010-09-09'
+Description: AstralFood Event-Driven Serverless Order Pipeline (SQS -> Unified Lambda -> S3 Invoices + SES)
+
+Parameters:
+  SenderEmail:
+    Type: String
+    Default: vuhuyduc1234dn@gmail.com
+    Description: Verified Amazon SES sender email identity in ap-southeast-1
+  InvoiceBucketName:
+    Type: String
+    Default: astralfood-invoices-<ACCOUNT_ID>
+    Description: Globally unique S3 bucket name for generated PDF invoices
+
+Resources:
+  OrdersDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: astralfood-orders-dlq
+      MessageRetentionPeriod: 1209600
+
+  OrdersQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: astralfood-orders-queue
+      VisibilityTimeout: 180
+      MessageRetentionPeriod: 345600
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt OrdersDeadLetterQueue.Arn
+        maxReceiveCount: 3
+
+  InvoicesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref InvoiceBucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: false
+        RestrictPublicBuckets: false
+
+  InvoicesBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref InvoicesBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: PublicReadInvoicesOnly
+            Effect: Allow
+            Principal: '*'
+            Action: s3:GetObject
+            Resource: !Sub '${InvoicesBucket.Arn}/invoices/*'
+
+  OrderProcessorRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: astralfood-order-processor-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: AstralFoodOrderProcessorLeastPrivilege
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sqs:ReceiveMessage
+                  - sqs:DeleteMessage
+                  - sqs:GetQueueAttributes
+                Resource: !GetAtt OrdersQueue.Arn
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                Resource: !Sub '${InvoicesBucket.Arn}/invoices/*'
+              - Effect: Allow
+                Action:
+                  - ses:SendEmail
+                  - ses:SendRawEmail
+                Resource: '*'
+
+  OrderProcessorFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: astralfood-order-processor
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Role: !GetAtt OrderProcessorRole.Arn
+      MemorySize: 256
+      Timeout: 30
+      Environment:
+        Variables:
+          INVOICE_S3_BUCKET: !Ref InvoicesBucket
+          SENDER_EMAIL: !Ref SenderEmail
+      Code:
+        ZipFile: |
+          exports.handler = async (event) => {
+            console.log('Deploy lambda-workers/order-processor package via deploy-aws.ps1', JSON.stringify(event));
+            return { batchItemFailures: [] };
+          };
+
+  OrdersQueueTrigger:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt OrdersQueue.Arn
+      FunctionName: !Ref OrderProcessorFunction
+      BatchSize: 10
+      FunctionResponseTypes:
+        - ReportBatchItemFailures
+
+Outputs:
+  OrdersQueueUrl:
+    Description: Amazon SQS Queue URL for AstralFood Backend Producer
+    Value: !Ref OrdersQueue
+  InvoicesBucketName:
+    Description: Amazon S3 Bucket storing public watermarked PDF invoices
+    Value: !Ref InvoicesBucket
+  OrderProcessorLambdaArn:
+    Description: Unified AWS Lambda Worker ARN
+    Value: !GetAtt OrderProcessorFunction.Arn
