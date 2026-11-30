@@ -21,4 +21,6 @@ Trò chuyện trực tiếp cùng CTO Amazon.com về làn sóng Cloud & AI, ti�
 Định hình tư duy kỹ sư phần mềm bền vững: AI giúp nhân rộng năng lực kỹ sư chứ không thay thế tư duy hệ thống; luôn học tập suốt đời.
 
 ### Hình ảnh minh chứng
+![Check-in rõ mặt tại sự kiện Fireside Chat with Dr. Werner Vogels ngày 02/10/2026](/images/events/event3-0210-checkin.jpg)
+
 ![Fireside Chat with Dr. Werner Vogels (VP & CTO Amazon.com)](/images/events/event3-0210.jpg)

@@ -21,4 +21,6 @@ Direct fireside chat with Amazon CTO on Cloud & AI trends, Vietnam's tech talent
 Strengthened systems-thinking mindset: AI amplifies engineers rather than replacing engineering fundamentals; embrace lifelong learning.
 
 ### Event Photos
+![Personal face check-in at Fireside Chat with Dr. Werner Vogels on 02/10/2026](/images/events/event3-0210-checkin.jpg)
+
 ![Fireside Chat with Dr. Werner Vogels (VP & CTO Amazon.com)](/images/events/event3-0210.jpg)
