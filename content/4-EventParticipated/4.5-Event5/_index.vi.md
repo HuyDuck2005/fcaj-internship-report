@@ -21,4 +21,6 @@ Chương trình thiện nguyện tổ chức đồng thời tại văn phòng TP
 Rèn kỹ năng phối hợp sự kiện, tinh thần trách nhiệm cộng đồng và cảm nhận văn hóa doanh nghiệp nhân văn tại Amazon/AWS.
 
 ### Hình ảnh minh chứng
-![Hoạt động thiện nguyện "Smart Plushies for Children"](/images/events/event5-2610.jpg)
+![Check-in tham dự hoạt động thiện nguyện "Smart Plushies for Children" ngày 26/10/2026](/images/events/event5-2610.jpg)
+
+![Thành phẩm gấu bông thông minh Smart Plushie lập trình cử chỉ & âm thanh](/images/events/event5-2610-plushie.jpg)

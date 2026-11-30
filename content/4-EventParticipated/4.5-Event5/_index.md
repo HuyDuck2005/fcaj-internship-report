@@ -21,4 +21,6 @@ Amazon volunteering initiative with Operation Smile Vietnam crafting smart plush
 Built event-coordination teamwork and experienced Amazon's community-first culture firsthand.
 
 ### Event Photos
-![Volunteering: "Smart Plushies for Children" (Amazon x Operation Smile)](/images/events/event5-2610.jpg)
+![Personal check-in at "Smart Plushies for Children" volunteering event on 26/10/2026](/images/events/event5-2610.jpg)
+
+![Completed Smart Plushie programmed with gestures and audio triggers](/images/events/event5-2610-plushie.jpg)
