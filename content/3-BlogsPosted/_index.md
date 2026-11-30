@@ -22,3 +22,4 @@ During the **FCAJ – AWS** internship and the **AstralFood** project (<https://
 1. [Article 1 – Optimizing Event-Driven Serverless: 1 SQS Queue → 1 Unified Lambda with Promise.allSettled](3.1-Blog1/) *(Published & Approved on AWS Study Group VN)*
 2. [Article 2 – Automated AWS Lambda Deployment, Least-Privilege IAM & Scoped S3 Public Read on ap-southeast-1](3.2-Blog2/)
 3. [Article 3 – Stopping Amazon SES Sandbox Retry Loops (MessageRejected) & Generating Watermarked PDF Invoices with PDFKit](3.3-Blog3/)
+4. [Article 4 (Team GDTW – TV1 Tran Le Gia Huy) – Frontend HTTPS (CloudFront), Backend EC2 HTTP: Wrapping Backend APIs with CloudFront HTTPS](3.4-Blog4-CloudFront-EC2/) *(Published & Approved on AWS Study Group VN)*

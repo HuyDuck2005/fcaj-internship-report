@@ -22,3 +22,4 @@ Trong quá trình thực tập tại **FCAJ – AWS** và triển khai dự án 
 1. [Bài viết 1 – Tối ưu kiến trúc Event-Driven Serverless: 1 SQS → 1 Unified Lambda với Promise.allSettled](3.1-Blog1/) *(Đã duyệt đăng trên AWS Study Group VN)*
 2. [Bài viết 2 – Triển khai tự động AWS Lambda, IAM Least Privilege & S3 Public Read an toàn trên ap-southeast-1](3.2-Blog2/)
 3. [Bài viết 3 – Chặn vòng lặp retry Amazon SES Sandbox (MessageRejected) & Tạo hóa đơn PDF có Watermark bằng PDFKit](3.3-Blog3/)
+4. [Bài viết 4 (Nhóm GDTW – TV1 Trần Lê Gia Huy) – Frontend HTTPS (CloudFront), Backend EC2 HTTP: Bọc HTTPS cho API bằng CloudFront](3.4-Blog4-CloudFront-EC2/) *(Đã duyệt đăng trên AWS Study Group VN)*
