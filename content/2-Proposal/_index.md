@@ -20,12 +20,14 @@ pre: " <b> 2. </b> "
 ### Proposed Solution
 - **Decouple with Amazon SQS (`astralfood-orders-queue`):** Validate JWT, compute server-side pricing inside `prisma.$transaction`, enqueue `ORDER_CREATED` (`< 50ms`), and respond immediately with HTTP 201.
 - **Unify into 1 AWS Lambda (`astralfood-order-processor`, Node.js 22.x):** Execute `processInvoice` and `processNotification` concurrently with `Promise.allSettled` and `ReportBatchItemFailures`.
-- **Branded Watermark PDF on S3 & Resilient SES:** Generate A4 Solar Starburst PDF invoices with diagonal watermark & digital stamp stored at `astralfood-invoices-722769295479/invoices/INV-{orderId}.pdf` (scoped `PublicReadInvoicesOnly` policy on `invoices/*` with ACLs blocked); send XSS-safe 6-status HTML emails via SES and skip non-retryable `MessageRejected` errors via `isNonRetryableSesError`.
+- **Branded Watermark PDF on S3 & Resilient SES:** Generate A4 Solar Starburst PDF invoices with diagonal watermark & digital stamp stored at `astralfood-invoices-<account-id>/invoices/INV-{orderId}.pdf` (scoped `PublicReadInvoicesOnly` policy on `invoices/*` with ACLs blocked); send XSS-safe 6-status HTML emails via SES and skip non-retryable `MessageRejected` errors via `isNonRetryableSesError`.
 
 ### Benefits & ROI
 - Sub-50ms order API response, strict ACID financial integrity, 100% automated invoicing and notifications, and near-zero monthly cost (**~$0.05 – $0.55/month** within AWS Free Tier & 200 USD FCAJ credit).
 
 ## 3. Solution Architecture
+
+*(Download the editable **draw.io XML** diagram using official AWS4 icons: [astralfood-architecture.xml](/files/astralfood-architecture.xml))*
 
 ![Order Engine & AWS Event-Driven Serverless Architecture](/images/proposal/architecture-serverless.png)
 
@@ -38,7 +40,7 @@ pre: " <b> 2. </b> "
 - **Amazon EC2 & RDS PostgreSQL:** Hosts Express/TypeScript/Prisma Backend Core API and 6 relational tables.
 - **Amazon SQS (`astralfood-orders-queue`):** Buffers `ORDER_CREATED` and `ORDER_STATUS_UPDATED` events with `ReportBatchItemFailures`.
 - **AWS Lambda (`astralfood-order-processor`):** Unified Node.js 22.x worker (`256 MB`, `30s`) running parallel PDF generation & SES email delivery.
-- **Amazon S3 (`astralfood-invoices-722769295479`):** Stores PDFs under `invoices/` with scoped `s3:GetObject` public read.
+- **Amazon S3 (`astralfood-invoices-<account-id>`):** Stores PDFs under `invoices/` with scoped `s3:GetObject` public read.
 - **Amazon SES, IAM & CloudWatch Logs:** Verified SES identity (`vuhuyduc1234dn@gmail.com`), least-privilege Execution Role (`astralfood-order-processor-role`), and live CloudWatch logging.
 
 ## 4. Technical Implementation & Roadmap

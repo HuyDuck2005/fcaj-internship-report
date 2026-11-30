@@ -20,13 +20,15 @@ pre: " <b> 2. </b> "
 ### Giải pháp
 - **Phân rã qua Amazon SQS (`astralfood-orders-queue`):** API `POST /api/v1/orders` xác thực JWT, tính giá gốc phía máy chủ trong `prisma.$transaction`, đẩy sự kiện `ORDER_CREATED` lên SQS (`< 50ms`) và phản hồi ngay HTTP 201.
 - **Hợp nhất 1 AWS Lambda Worker (`astralfood-order-processor`, Node.js 22.x):** Chạy song song `Promise.allSettled([processInvoice, processNotification])` kèm `ReportBatchItemFailures`.
-- **Hóa đơn PDF Watermark trên Amazon S3 & Email SES an toàn:** Tự động vẽ hóa đơn PDF A4 Solar Starburst kèm Watermark thương hiệu và con dấu điện tử lưu tại `astralfood-invoices-722769295479/invoices/INV-{orderId}.pdf` (mở Bucket Policy `PublicReadInvoicesOnly` riêng trên `invoices/*`, vẫn khóa toàn bộ ACL); gửi email HTML 6 trạng thái chống XSS qua Amazon SES và dùng hàm `isNonRetryableSesError` bỏ qua lỗi cố định `MessageRejected` để tránh vòng lặp retry.
+- **Hóa đơn PDF Watermark trên Amazon S3 & Email SES an toàn:** Tự động vẽ hóa đơn PDF A4 Solar Starburst kèm Watermark thương hiệu và con dấu điện tử lưu tại `astralfood-invoices-<account-id>/invoices/INV-{orderId}.pdf` (mở Bucket Policy `PublicReadInvoicesOnly` riêng trên `invoices/*`, vẫn khóa toàn bộ ACL); gửi email HTML 6 trạng thái chống XSS qua Amazon SES và dùng hàm `isNonRetryableSesError` bỏ qua lỗi cố định `MessageRejected` để tránh vòng lặp retry.
 
 ### Lợi ích và hiệu quả đầu tư (ROI)
 - Phản hồi API đặt đơn siêu tốc `< 50ms`, bảo đảm toàn vẹn dữ liệu tài chính chuẩn ACID và tự động hóa 100% xuất hóa đơn + thông báo email 6 trạng thái.
 - Chi phí vận hành phân hệ Serverless ở quy mô thực tập/demo gần như **$0,05 – $0,55/tháng** (nằm gọn trong AWS Free Tier và 200 USD AWS credit), tự động mở rộng theo tải mà không tốn tiền thuê server chạy không tải.
 
 ## 3. Kiến trúc giải pháp
+
+*(Tải bản vẽ gốc **draw.io XML** chuẩn bộ icon AWS4 chính thức tại: [astralfood-architecture.xml](/files/astralfood-architecture.xml))*
 
 ![Kiến trúc xử lý đơn hàng và AWS Event-Driven Serverless](/images/proposal/architecture-serverless.png)
 
@@ -39,7 +41,7 @@ pre: " <b> 2. </b> "
 - **Amazon EC2 & Amazon RDS (PostgreSQL):** Vận hành Backend Express/TypeScript/Prisma và lưu trữ 6 bảng dữ liệu chuẩn ACID.
 - **Amazon SQS (`astralfood-orders-queue`):** Hàng đợi tiếp nhận sự kiện `ORDER_CREATED` và `ORDER_STATUS_UPDATED`, bật `ReportBatchItemFailures`.
 - **AWS Lambda (`astralfood-order-processor`):** Hàm hợp nhất Node.js 22.x (`256 MB`, timeout `30s`) chạy song song tạo PDF và gửi email.
-- **Amazon S3 (`astralfood-invoices-722769295479`):** Lưu hóa đơn PDF tại `invoices/INV-{orderId}.pdf`, mở Public Read duy nhất trên `invoices/*`.
+- **Amazon S3 (`astralfood-invoices-<account-id>`):** Lưu hóa đơn PDF tại `invoices/INV-{orderId}.pdf`, mở Public Read duy nhất trên `invoices/*`.
 - **Amazon SES:** Gửi email thông báo 6 trạng thái từ identity đã xác minh (`vuhuyduc1234dn@gmail.com`).
 - **AWS IAM & CloudWatch Logs:** Execution Role `astralfood-order-processor-role` theo nguyên tắc Least Privilege (chỉ 3 nhóm quyền SQS/S3/SES) và giám sát log thực thi.
 
