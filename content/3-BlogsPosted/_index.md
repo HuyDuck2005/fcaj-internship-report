@@ -23,3 +23,4 @@ During the **FCAJ – AWS** internship and the **AstralFood** project (<https://
 2. [Article 2 – Automated AWS Lambda Deployment, Least-Privilege IAM & Scoped S3 Public Read on ap-southeast-1](3.2-Blog2/)
 3. [Article 3 – Stopping Amazon SES Sandbox Retry Loops (MessageRejected) & Generating Watermarked PDF Invoices with PDFKit](3.3-Blog3/)
 4. [Article 4 (Team GDTW – TV1 Tran Le Gia Huy) – Frontend HTTPS (CloudFront), Backend EC2 HTTP: Wrapping Backend APIs with CloudFront HTTPS](3.4-Blog4-CloudFront-EC2/) *(Published & Approved on AWS Study Group VN)*
+5. [Article 5 (Team GDTW – TV3 Ha Quang Huy) – From Local Mock to Production AWS: 5 Lessons Building a Multi-Tenant Platform](3.5-Blog5-MultiTenant-Frontend/) *(Published & Approved on AWS Study Group VN)*
