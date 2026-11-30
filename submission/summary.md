@@ -1,34 +1,79 @@
-# AstralFood – Event-Driven Serverless Order & Watermarked PDF Invoicing on AWS
+# AstralFood – Cloud-Native Food Ordering & Event-Driven Serverless Order Processing on AWS
 
-## 1. Student & Internship Information
-- **Full Name:** Vũ Huy Đức (Vu Huy Duc) – MSSV `2302700303`
-- **University:** University of Management and Technology Ho Chi Minh City (UMT) – Software Engineering (SE)
-- **Phone / Email:** `0389849882` | `vuhuyduc1234dn@gmail.com`
-- **Program & Supervisor:** First Cloud AI Journey (FCAJ) – AWS Vietnam | Supervisor: Mr. Lữ Hoàn Thiện (`0986479292`, `thienlh@awsfcaj.com`)
-- **Internship Duration:** `21/09/2026 – 21/12/2026` (3 months / 12 weeks)
-- **Role:** Member 2 (TV2) – Orders Engine, Analytics & AWS Event-Driven Serverless Pipeline
+- **Team / Project:** AstralFood (AWS `ap-southeast-1` – Singapore)
+- **Author (Member 2 – TV2):** Vũ Huy Đức (MSSV: `2302700303`, Email: `vuhuyduc1234dn@gmail.com`, University: UMT – SE)
+- **Live Workshop & Report (Bilingual EN/VI):** https://huyduck2005.github.io/fcaj-internship-report/
+- **Live Production Web App (CloudFront):** https://dl2uzojz50nh6.cloudfront.net
+- **Source Code Repository:** https://github.com/KiroYHR/astral-food
 
-## 2. Project & Personal Workshop Summary
-**AstralFood** is a multi-role Food Ordering & E-Commerce platform deployed on **AWS `ap-southeast-1` (Singapore)** (24 merged Pull Requests on `main` commit `29defa8`).
+---
 
-My personal Workshop and production module solves post-order latency, invoice reliability, and SES Sandbox retry loops using **6 AWS services**:
-1. **Amazon SQS (`astralfood-orders-queue`):** Decouples the ACID Order API (`< 50ms`) from heavy PDF/email generation. *(Production / IaC recommendation included in `astralfood-serverless-cfn.yaml`: Dead-Letter Queue with `maxReceiveCount = 3` and `VisibilityTimeout = 180s`.)*
-2. **AWS Lambda (`astralfood-order-processor`, Node.js 22.x, 256 MB, 30s):** Unified consumer running `Promise.allSettled` + `ReportBatchItemFailures` (eliminates Competing Consumers conflicts).
-3. **Amazon S3 (`astralfood-invoices-<account-id>`):** Stores A4 Solar Starburst PDF invoices with diagonal `ASTRALFOOD` watermark & `PAID / COMPLETED` digital stamp; scoped `PublicReadInvoicesOnly` policy on `invoices/*` (HTTP 200, 100% ACLs blocked). *(Production / IaC recommendation: S3 Lifecycle transition to Standard-IA at 90d & Glacier IR at 365d.)*
-4. **Amazon SES:** Sends XSS-safe HTML emails for all 6 order statuses with `isNonRetryableSesError` guard skipping permanent Sandbox `MessageRejected` errors (`batchItemFailures: []`).
-5. **AWS IAM:** Least-Privilege Execution Role (`astralfood-order-processor-role`) scoped strictly to SQS consume, S3 `PutObject` on `invoices/*`, and SES `SendEmail` — zero hardcoded credentials.
-6. **Amazon CloudWatch:** Live execution logs (`/aws/lambda/astralfood-order-processor`) and latency metrics (~1.1s/order). *(Production / IaC recommendation: CloudWatch Error & DLQ Alarms.)*
+## 1. Problem Statement
 
-## 3. Live Production, Community Blog & Verification Proof
-- **Live Internship Report Website (GitHub Pages):** <https://huyduck2005.github.io/fcaj-internship-report/>
-- **Live Web App (CloudFront):** <https://dl2uzojz50nh6.cloudfront.net>
-- **Approved AWS Study Group VN Blog Posts (Personal):**
-  1. *SQS + Lambda + SES Sandbox (3 Serverless Pitfalls):* <https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/>
-  2. *AWS Cost Optimization (5 Credit Traps & Serverless < $1/month):* <https://www.facebook.com/share/p/1CmeH7PhbR/>
-- **Source Code Repository (`main` `29defa8`):** <https://github.com/KiroYHR/astral-food>
-- **Automated Tests:** Backend TV2 Integration `15/15 PASS`, Lambda Unit Tests `5/5 PASS`, TypeScript `0 errors`.
-- **Architecture Diagram XML & Demo Video:** `astralfood-architecture.xml` and `AstralFood_Live_Demo_VuHuyDuc.mp4` (included in this submission folder).
+In modern multi-tenant food delivery and e-commerce platforms, executing synchronous post-order tasks (generating A4 PDF invoices and sending transactional HTML emails) inside the main checkout API creates four critical engineering challenges:
 
-## 4. Cost Estimation & Optimization (AWS Pricing Calculator)
-- **Intern / Dev Tier (5,000 orders/month):** **~$0.05 – $0.55 / month** (Lambda, SQS, CloudWatch within AWS Free Tier).
-- **Growth Tier (50,000 orders/month):** **~$5.30 / month** with Serverless pay-per-use & S3 Lifecycle transitions (`STANDARD_IA` at 90d, `GLACIER_IR` at 365d).
+1. **Checkout Latency & Request Timeouts:** Generating PDF files and waiting on SMTP/email gateways inside `POST /api/v1/orders` slows checkout responses to 2–5 seconds and risks timeout failures during lunch/dinner traffic spikes.
+2. **Competing Consumers Conflict on Amazon SQS:** Attaching two separate AWS Lambda functions (one for PDF invoicing and one for email notifications) to the same Standard SQS queue causes messages to be delivered to only one consumer at random—resulting in orders missing either their invoice PDF or confirmation email.
+3. **Infinite Retry Loops in Amazon SES Sandbox:** When testing or operating with unverified recipient emails under SES Sandbox, SES returns a permanent `MessageRejected` error. Returning this message to SQS `batchItemFailures` triggers endless retries, inflating Lambda invocations and CloudWatch Logs costs.
+4. **Pricing Integrity, Storage Security & Student Cloud Budgets:** Accepting client-submitted `totalAmount` risks price tampering; exposing an entire S3 bucket or enabling public ACLs risks data leaks; and running a dedicated 24/7 EC2 background worker wastes $15–$30/month for student/startup workloads.
+
+---
+
+## 2. Proposed Solution
+
+We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture** on **AWS `ap-southeast-1` (Singapore)** adhering strictly to the **AWS Well-Architected Framework**:
+
+- **Core Transactional API (EC2 + Amazon RDS PostgreSQL in Private Subnet):** Handles `POST /api/v1/orders` and `PATCH /api/v1/orders/:id/status` inside an atomic `prisma.$transaction` (re-querying product prices from PostgreSQL, validating store ownership & vouchers, and committing `orders` + `order_items` atomically in `< 50 ms`). RDS port `5432` is blocked from `0.0.0.0/0` and restricted strictly to the Backend Security Group.
+- **Asynchronous Decoupling (Amazon SQS):** `astralfood-orders-queue` buffers `ORDER_CREATED` and `ORDER_STATUS_UPDATED` events immediately after database commit, absorbing peak traffic spikes.
+- **Unified Serverless Consumer (AWS Lambda – Node.js 22.x, 256 MB, 30s):** Consolidated into a single Lambda function (`astralfood-order-processor`) using `Promise.allSettled([processInvoice, processNotification])` to eliminate SQS Competing Consumers conflicts, paired with `ReportBatchItemFailures` so only transient failures are retried.
+- **Lightweight Watermarked PDF Invoicing & Scoped S3 Security (Amazon S3):** Uses pure Node.js `PDFKit` (~6.5 KB A4 PDF with diagonal `ASTRALFOOD` watermark & `PAID / COMPLETED` stamp, ~1.1s/order) instead of heavy headless Chromium. Blocks 100% of bucket ACLs (`BlockPublicAcls`, `IgnorePublicAcls`) and attaches a narrowly scoped Bucket Policy (`PublicReadInvoicesOnly`) permitting `s3:GetObject` strictly on `invoices/*` (HTTP 200).
+- **XSS-Safe Transactional Emails & Sandbox Guard (Amazon SES):** Sanitizes all dynamic order fields via `escapeHtml()` across 6 order statuses and classifies permanent `MessageRejected` errors via `isNonRetryableSesError` to log `WARN [SES][SKIPPED]` and return `batchItemFailures: []`, stopping infinite retry loops.
+- **Least-Privilege IAM & Observability (AWS IAM + Amazon CloudWatch):** Dedicated Execution Role (`astralfood-order-processor-role`) scoped strictly to SQS consume (`ReceiveMessage`, `DeleteMessage`, `GetQueueAttributes`), S3 `PutObject` on `invoices/*`, and SES `SendEmail`, with zero hardcoded credentials and full CloudWatch execution logs (`/aws/lambda/astralfood-order-processor`).
+- **Production Hardening (IaC Recommendations in `astralfood-serverless-cfn.yaml`):** Ready-to-deploy CloudFormation template adding SQS Dead-Letter Queue (`maxReceiveCount = 3`, `VisibilityTimeout = 180s`), S3 Lifecycle policies (`90d Standard-IA`, `365d Glacier IR`), and CloudWatch Error/DLQ Alarms when scaling to full production.
+
+---
+
+## 3. End-to-End Workflow
+
+1. **Order Placement (Frontend → CloudFront → Backend EC2):** Customer submits cart items (`productId`, `quantity`, `deliveryAddress`, optional voucher code) with JWT authentication via `https://dl2uzojz50nh6.cloudfront.net`.
+2. **ACID Persistence (Backend EC2 → Private Amazon RDS PostgreSQL):** Backend validates JWT and input, fetches authoritative product prices from PostgreSQL, applies valid discounts, and writes `orders` + `order_items` inside `prisma.$transaction` (auto-rollback on any error).
+3. **Async Event Dispatch (Backend EC2 → Amazon SQS):** Backend publishes an `ORDER_CREATED` JSON payload to `astralfood-orders-queue` and immediately returns `HTTP 201 Created` (`< 50 ms`) to the user.
+4. **Parallel Post-Order Execution (SQS → Unified AWS Lambda):** SQS triggers `astralfood-order-processor` (batch size 10, `ReportBatchItemFailures` enabled). Lambda normalizes the payload and executes two tasks in parallel via `Promise.allSettled`:
+   - **Branch A (Amazon S3):** Renders the watermarked A4 PDF invoice (~6.5 KB) in memory via `PDFKit` and uploads it to `invoices/INV-<orderId>.pdf` (accessible via HTTP 200 through the scoped `PublicReadInvoicesOnly` policy).
+   - **Branch B (Amazon SES):** Escapes all dynamic HTML fields and sends the status email with a direct PDF download link. If SES Sandbox rejects an unverified address (`MessageRejected`), the guard logs `WARN [SES][SKIPPED]` and skips retry.
+5. **Order Status Lifecycle & Analytics (Merchant/Admin → RDS → SQS → Lambda):** When a Merchant/Admin updates status via `PATCH /api/v1/orders/:id/status` (RBAC-protected), completed orders update PostgreSQL Analytics dashboards and trigger `ORDER_STATUS_UPDATED` events to refresh the `PAID / COMPLETED` invoice and email customer notifications.
+6. **Observability (Lambda → Amazon CloudWatch):** Execution duration (~1.1s/order), skipped Sandbox warnings, and error traces are recorded in `/aws/lambda/astralfood-order-processor`.
+
+---
+
+## 4. Additional (Optional)
+
+- **Live Verification & Automated Test Results:**
+  - Backend TV2 Integration Suite: `15/15 PASS`; Lambda Unit Tests (`index.test.js`): `5/5 PASS`; TypeScript build: `0 errors`.
+  - Live Video Demo (1080p with Vietnamese narration, 3m08s): embedded directly in Section `5-Workshop` of the report (`AstralFood_Live_Demo_VuHuyDuc.mp4`).
+- **Approved AWS Study Group Vietnam Community Blogs:**
+  1. *Amazon SQS + AWS Lambda + SES Sandbox: 3 Real-World Serverless Pitfalls* — https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/
+  2. *AWS Cost Management for Student Projects: 5 Credit Traps & Serverless < $1/Month* — https://www.facebook.com/share/p/1CmeH7PhbR/
+  3. *Frontend HTTPS (CloudFront), Backend EC2 HTTP* (TV1 Teammate) — https://www.facebook.com/groups/awsstudygroupfcj/posts/2352492748849017/
+  4. *From Local Mock to Production AWS: 5 Multi-Tenant Lessons* (TV3 Teammate) — https://www.facebook.com/groups/awsstudygroupfcj/posts/2352518148846477/
+- **Infrastructure as Code & Automation Artifacts:** Included in `static/files/` (`astralfood-serverless-cfn.yaml`, `deploy-aws.ps1`, `lambda-execution-role-policy.json`, `s3-public-read-invoices-policy.json`, `s3-lifecycle-invoices.json`).
+
+---
+
+## 5. Cost
+
+Modeled using **AWS Pricing Calculator** for region **`ap-southeast-1` (Singapore)** across realistic order volumes (Serverless post-order pipeline, excluding core EC2/RDS compute):
+
+| AWS Service (`ap-southeast-1`) | Intern / Dev Tier (5,000 orders/mo) | Startup Tier (50,000 orders/mo) | Scale Tier (500,000 orders/mo) |
+| :--- | :---: | :---: | :---: |
+| **AWS Lambda** (256 MB, ~1.1s/order) | **$0.00** *(Free Tier: 1M req & 400k GB-s)* | **$0.00** *(Free Tier)* | **$2.10** |
+| **Amazon SQS** (Standard Queue, 2 req/order) | **$0.00** *(Free Tier: 1M req)* | **$0.00** *(Free Tier)* | **$0.40** |
+| **Amazon S3** (~6.5 KB PDF/order + PUT/GET) | **~$0.05** | **~$0.30** | **~$2.80** |
+| **Amazon SES** (Transactional HTML emails) | **$0.00 – $0.50** *(Free Tier / $0.10 per 1k)* | **$5.00** | **$50.00** |
+| **Amazon CloudWatch Logs** (14-day retention) | **$0.00** *(Free Tier: 5 GB)* | **$0.00** *(Free Tier)* | **~$1.20** |
+| **Estimated Monthly Total** | **~$0.05 – $0.55 / month** | **~$5.30 / month** | **~$56.50 / month** |
+
+### Cost Optimization & Cleanup Highlights
+- **> 95% Savings vs. Always-On EC2 Worker:** Pay-per-millisecond Serverless execution replaces a $15–$30/month idle EC2 background worker.
+- **Zero-Waste Guardrails:** Set CloudWatch Log Retention to 7–14 days (avoiding default `Never expire`), skip redundant retries on permanent SES Sandbox errors, configure AWS Budgets alerts ($5 / $10), and apply S3 Lifecycle policies (`Standard-IA` at 90 days for ~45% savings, `Glacier IR` at 365 days for ~80% savings) in production.
+- **Full Resource Clean-up:** Step-by-step cleanup commands (`5.7 Resource Cleanup`) remove Lambda, SQS, S3 objects/bucket, IAM role, and CloudWatch Log Groups to guarantee $0 residual cost after evaluation.

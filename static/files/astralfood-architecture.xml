@@ -46,7 +46,7 @@
         </mxCell>
 
         <!-- SQS DLQ -->
-        <mxCell id="dlq" value="SQS DLQ&#xa;(Retry &gt; 3)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.sqs;" vertex="1" parent="region">
+        <mxCell id="dlq" value="SQS DLQ (IaC Prod)&#xa;(Retry &gt; 3)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.sqs;" vertex="1" parent="region">
           <mxGeometry x="440" y="445" width="68" height="68" as="geometry" />
         </mxCell>
 
@@ -56,7 +56,7 @@
         </mxCell>
 
         <!-- CloudWatch -->
-        <mxCell id="cw" value="Amazon CloudWatch&#xa;(Logs, Metrics &amp; Alarms)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudwatch;" vertex="1" parent="region">
+        <mxCell id="cw" value="Amazon CloudWatch&#xa;(Logs, Metrics; Alarms via IaC)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudwatch;" vertex="1" parent="region">
           <mxGeometry x="660" y="445" width="68" height="68" as="geometry" />
         </mxCell>
 
@@ -66,7 +66,7 @@
         </mxCell>
 
         <!-- S3 Invoices -->
-        <mxCell id="s3" value="1. Amazon S3&#xa;(Watermarked PDF Invoices&#xa;PublicRead invoices/* + Lifecycle)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.s3;" vertex="1" parent="out-box">
+        <mxCell id="s3" value="1. Amazon S3&#xa;(Watermarked PDF Invoices&#xa;PublicRead invoices/*; Lifecycle IaC)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.s3;" vertex="1" parent="out-box">
           <mxGeometry x="98" y="60" width="68" height="68" as="geometry" />
         </mxCell>
 
