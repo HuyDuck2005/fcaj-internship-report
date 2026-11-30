@@ -10,6 +10,8 @@ chapter: false
 ### Thông tin sinh viên:
 &emsp; **Họ và tên:** Vũ Huy Đức
 
+&emsp; **Mã số sinh viên:** 2302700303
+
 &emsp; **Số điện thoại:** 0389849882
 
 &emsp; **Email:** vuhuyduc1234dn@gmail.com
@@ -18,7 +20,7 @@ chapter: false
 
 &emsp; **Ngành:** Công nghệ thông tin – Kỹ thuật phần mềm (SE)
 
-&emsp; **Lớp:** AWS092026 (First Cloud AI Journey)
+&emsp; **Lớp / Nhóm:** AWS092026 (First Cloud AI Journey) – Nhóm `GDTW`
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 

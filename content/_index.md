@@ -10,6 +10,8 @@ chapter: false
 ### Student Information:
 &emsp; **Full Name:** Vu Huy Duc
 
+&emsp; **Student ID:** 2302700303
+
 &emsp; **Phone Number:** 0389849882
 
 &emsp; **Email:** vuhuyduc1234dn@gmail.com
@@ -18,7 +20,7 @@ chapter: false
 
 &emsp; **Major:** Information Technology – Software Engineering (SE)
 
-&emsp; **Class:** AWS092026 (First Cloud AI Journey)
+&emsp; **Class / Group:** AWS092026 (First Cloud AI Journey) – Team `GDTW`
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
@@ -31,7 +33,7 @@ chapter: false
 ### Live Production Demo & Source Code Proof
 - **Live Web Application (AWS CloudFront):** <https://dl2uzojz50nh6.cloudfront.net>
 - **Live Watermarked PDF Invoice on Amazon S3 (HTTP 200):** <https://astralfood-invoices-722769295479.s3.ap-southeast-1.amazonaws.com/invoices/INV-live-test-001.pdf>
-- **GitHub Repository (`main` – 24 Merged PRs):** <https://github.com/KiroYHR/astral-food>
+- **GitHub Repository (`main` – 29 Merged PRs):** <https://github.com/KiroYHR/astral-food>
 
 ### Report Content
 

@@ -4,8 +4,8 @@
 - **Project:** AstralFood (AWS `ap-southeast-1` – Singapore)
 - **Team Members (3):**
   - **Vũ Huy Đức** *(Group Leader / Member 2 – TV2: Order Engine, Analytics & AWS Serverless Pipeline)* — MSSV: `2302700303`, Email: `vuhuyduc1234dn@gmail.com`
-  - **Trần Lê Gia Huy** *(Member 1 – TV1: Core Backend EC2, RDS PostgreSQL, CloudFront HTTPS & Security)*
-  - **Hà Quang Huy** *(Member 3 – TV3: Multi-Tenant Frontend React, S3/CloudFront CDN & WAF)*
+  - **Trần Lê Gia Huy** *(Member 1 – TV1: Core Backend EC2, RDS PostgreSQL, CloudFront HTTPS & AWS WAF)* — MSSV: `2302700324`
+  - **Hà Quang Huy** *(Member 3 – TV3: Multi-Tenant Frontend React, S3/CloudFront CDN & Media Presigned URL)* — MSSV: `2302700150`
 - **Live Workshop & Report (Bilingual EN/VI):** https://huyduck2005.github.io/fcaj-internship-report/
 - **Live Production Web App (CloudFront):** https://dl2uzojz50nh6.cloudfront.net
 - **Source Code Repository:** https://github.com/KiroYHR/astral-food
@@ -28,21 +28,21 @@ In modern multi-tenant food delivery and e-commerce platforms, executing synchro
 We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture** on **AWS `ap-southeast-1` (Singapore)** adhering strictly to the **AWS Well-Architected Framework**:
 
 - **Multi-Tenant Frontend CDN & Direct S3 Media Upload (React 19 + S3 + CloudFront – TV3):** Hosts the Customer/Merchant/Admin SPA on Amazon S3 behind a dedicated CloudFront distribution with Custom Error Responses (`403`/`404` → `/index.html` `200 OK`) and `/*` cache invalidation. Replaces Base64 (+33% bloat) with JWT-authenticated **S3 Presigned URLs** (`HTTP PUT` with scoped CORS & `Content-Type` matching), synchronous Zustand auth hydration, and `SesVerificationBanner` polling for SES Sandbox UX.
-- **Edge HTTPS & Origin Hardening (Amazon CloudFront Custom Origin + AWS WAF – TV1 & TV3):** Wraps the Node.js/Express EC2 backend (port `8000`) with HTTPS using `Managed-CachingDisabled` + `Managed-AllViewer` (preserving JWT `Authorization` & CORS `OPTIONS` while eliminating Mixed Content without an $18.4/mo ALB). EC2 Inbound port `8000` is restricted to AWS Managed Prefix List `com.amazonaws.global.cloudfront.origin-facing`, paired with a secret `X-Origin-Verify` header check in Express middleware (`403` on direct bypass).
-- **Core Transactional API (EC2 + Amazon RDS PostgreSQL in Private Subnet):** Handles `POST /api/v1/orders` and `PATCH /api/v1/orders/:id/status` inside an atomic `prisma.$transaction` (re-querying product prices from PostgreSQL, validating store ownership & vouchers, and committing `orders` + `order_items` atomically in `< 50 ms`). RDS port `5432` is blocked from `0.0.0.0/0` and restricted strictly to the Backend Security Group.
+- **Edge HTTPS & WAF Protection (Amazon CloudFront Custom Origin + AWS WAF – TV1 & TV3):** Wraps the Node.js/Express EC2 backend (port `8000` on `d2mihrc22u6swg.cloudfront.net`) with HTTPS using `Managed-CachingDisabled` + `Managed-AllViewer` and **AWS WAF Core Protections (Free Plan $0)**, preserving JWT `Authorization` & CORS `OPTIONS` while eliminating Mixed Content without an $18.4/mo ALB.
+- **Core Transactional API (Default VPC + EC2 `t3.micro` + Amazon RDS PostgreSQL 18.3):** Runs Node.js/Express (`:8000`, PM2) and `db.t4g.micro` (Single-AZ, mandatory SSL, 7 normalized tables) inside Default VPC protected by `astralfood-ec2-sg` (`:8000`, `:22`) and `astralfood-rds-sg` (`:5432`). Handles `POST /api/v1/orders` and `PATCH /api/v1/orders/:id/status` inside an atomic `prisma.$transaction` (re-querying product prices from PostgreSQL, validating store ownership & vouchers, and committing `orders` + `order_items` atomically in `< 50 ms`). Also integrates external **Google Gemini AI API (`v1beta`)** with `flash-lite → flash` cascade and Vietnamese fallback for merchant menu assistance.
 - **Asynchronous Decoupling (Amazon SQS):** `astralfood-orders-queue` buffers `ORDER_CREATED` and `ORDER_STATUS_UPDATED` events immediately after database commit, absorbing peak traffic spikes.
 - **Unified Serverless Consumer (AWS Lambda – Node.js 22.x, 256 MB, 30s):** Consolidated into a single Lambda function (`astralfood-order-processor`) using `Promise.allSettled([processInvoice, processNotification])` to eliminate SQS Competing Consumers conflicts, paired with `ReportBatchItemFailures` so only transient failures are retried.
 - **Lightweight Watermarked PDF Invoicing & Scoped S3 Security (Amazon S3):** Uses pure Node.js `PDFKit` (~6.5 KB A4 PDF with diagonal `ASTRALFOOD` watermark & `PAID / COMPLETED` stamp, ~1.1s/order) instead of heavy headless Chromium. Blocks 100% of bucket ACLs (`BlockPublicAcls`, `IgnorePublicAcls`) and attaches a narrowly scoped Bucket Policy (`PublicReadInvoicesOnly`) permitting `s3:GetObject` strictly on `invoices/*` (HTTP 200).
 - **XSS-Safe Transactional Emails & Sandbox Guard (Amazon SES):** Sanitizes all dynamic order fields via `escapeHtml()` across 6 order statuses and classifies permanent `MessageRejected` errors via `isNonRetryableSesError` to log `WARN [SES][SKIPPED]` and return `batchItemFailures: []`, stopping infinite retry loops.
 - **Least-Privilege IAM & Observability (AWS IAM + Amazon CloudWatch):** Dedicated Execution Role (`astralfood-order-processor-role`) scoped strictly to SQS consume (`ReceiveMessage`, `DeleteMessage`, `GetQueueAttributes`), S3 `PutObject` on `invoices/*`, and SES `SendEmail`, with zero hardcoded credentials and full CloudWatch execution logs (`/aws/lambda/astralfood-order-processor`).
-- **Production Hardening (IaC Recommendations in `astralfood-serverless-cfn.yaml`):** Ready-to-deploy CloudFormation template adding SQS Dead-Letter Queue (`maxReceiveCount = 3`, `VisibilityTimeout = 180s`), S3 Lifecycle policies (`90d Standard-IA`, `365d Glacier IR`), and CloudWatch Error/DLQ Alarms when scaling to full production.
+- **Production Roadmap (IaC Recommendations in `astralfood-serverless-cfn.yaml`):** Planned upgrades when scaling beyond student Free Tier include SQS Dead-Letter Queue (`maxReceiveCount = 3`, `VisibilityTimeout = 180s`), Private Subnet + ALB/ACM, `X-Origin-Verify` header validation, SES Production Access, S3 Lifecycle policies (`90d Standard-IA`, `365d Glacier IR`), and CloudWatch Error/DLQ Alarms.
 
 ---
 
 ## 3. End-to-End Workflow
 
 1. **Order Placement (Frontend → CloudFront → Backend EC2):** Customer submits cart items (`productId`, `quantity`, `deliveryAddress`, optional voucher code) with JWT authentication via `https://dl2uzojz50nh6.cloudfront.net`.
-2. **ACID Persistence (Backend EC2 → Private Amazon RDS PostgreSQL):** Backend validates JWT and input, fetches authoritative product prices from PostgreSQL, applies valid discounts, and writes `orders` + `order_items` inside `prisma.$transaction` (auto-rollback on any error).
+2. **ACID Persistence (Backend EC2 → Amazon RDS PostgreSQL via SSL):** Backend validates JWT and input, fetches authoritative product prices from PostgreSQL, applies valid discounts, and writes `orders` + `order_items` inside `prisma.$transaction` (auto-rollback on any error).
 3. **Async Event Dispatch (Backend EC2 → Amazon SQS):** Backend publishes an `ORDER_CREATED` JSON payload to `astralfood-orders-queue` and immediately returns `HTTP 201 Created` (`< 50 ms`) to the user.
 4. **Parallel Post-Order Execution (SQS → Unified AWS Lambda):** SQS triggers `astralfood-order-processor` (batch size 10, `ReportBatchItemFailures` enabled). Lambda normalizes the payload and executes two tasks in parallel via `Promise.allSettled`:
    - **Branch A (Amazon S3):** Renders the watermarked A4 PDF invoice (~6.5 KB) in memory via `PDFKit` and uploads it to `invoices/INV-<orderId>.pdf` (accessible via HTTP 200 through the scoped `PublicReadInvoicesOnly` policy).
@@ -56,7 +56,7 @@ We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture*
 
 - **Live Verification & Automated Test Results:**
   - Backend TV2 Integration Suite: `15/15 PASS`; Lambda Unit Tests (`index.test.js`): `5/5 PASS`; TypeScript build: `0 errors`.
-  - Live Video Demo (1080p with Vietnamese narration, 3m08s): embedded directly in Section `5-Workshop` of the report (`AstralFood_Live_Demo_VuHuyDuc.mp4`).
+  - Live Video Demo (720p self-recorded walkthrough, 5m12s): embedded directly in Section `5-Workshop` of the report (`AstralFood_Live_Demo_VuHuyDuc.mp4`).
 - **Approved AWS Study Group Vietnam Community Blogs:**
   1. *Amazon SQS + AWS Lambda + SES Sandbox: 3 Real-World Serverless Pitfalls* — https://www.facebook.com/groups/awsstudygroupfcj/posts/2353307685434190/
   2. *AWS Cost Management for Student Projects: 5 Credit Traps & Serverless < $1/Month* — https://www.facebook.com/share/p/1CmeH7PhbR/
