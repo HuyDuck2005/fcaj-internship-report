@@ -21,4 +21,6 @@ Phân tích kiến trúc tổng đài Voice AI thực tế "Revve on AWS – Ana
 Hiểu cách kết hợp đa dịch vụ AWS (EC2, EKS, Bedrock, S3) trong hệ thống thời gian thực đòi hỏi độ trễ thấp.
 
 ### Hình ảnh minh chứng
+![Check-in rõ mặt tham dự Meetup kỹ thuật AWS FCAJ ngày 24/10/2026 tại 26F Bitexco](/images/events/event4-2410-checkin.jpg)
+
 ![Meetup kỹ thuật AWS FCAJ (Voice AI & AI Agent)](/images/events/event4-2410.jpg)

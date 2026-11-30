@@ -21,4 +21,6 @@ Deep dive into real-world Voice AI contact center architecture "Revve on AWS" (E
 Learned how multi-service AWS architectures achieve sub-second latency for real-time Voice AI workloads.
 
 ### Event Photos
+![Personal face check-in at AWS FCAJ Technical Meetup on 24/10/2026 (26F Bitexco)](/images/events/event4-2410-checkin.jpg)
+
 ![AWS FCAJ Technical Meetup (Voice AI & AI Agent)](/images/events/event4-2410.jpg)

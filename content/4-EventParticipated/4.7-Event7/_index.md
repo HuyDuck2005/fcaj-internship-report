@@ -21,4 +21,6 @@ Student technology festival covering practical Cloud Computing, Applied AI, Clou
 Reinforced cloud architecture, security, and cost-optimization lessons ahead of final project defense.
 
 ### Event Photos
+![Personal face check-in with I Build on AWS sticker on 21/11/2026 (26F Bitexco)](/images/events/event7-2111-checkin.jpg)
+
 ![AWS Student Community Day Vietnam 2026](/images/events/event7-2111.jpg)

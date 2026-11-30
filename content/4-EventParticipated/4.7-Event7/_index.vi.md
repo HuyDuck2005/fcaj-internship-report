@@ -21,4 +21,6 @@ Ngày hội công nghệ sinh viên với ba chủ đề trọng tâm: Điện t
 Tổng kết kinh nghiệm tối ưu kiến trúc, bảo mật và chi phí AWS cho dự án cuối kỳ, mở rộng kết nối cộng đồng sinh viên công nghệ.
 
 ### Hình ảnh minh chứng
+![Check-in rõ mặt cùng sticker I Build on AWS ngày 21/11/2026 tại 26F Bitexco](/images/events/event7-2111-checkin.jpg)
+
 ![AWS Student Community Day Vietnam 2026](/images/events/event7-2111.jpg)
