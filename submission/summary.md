@@ -7,12 +7,14 @@
   - **Trần Lê Gia Huy** *(Member 1 – TV1: Core Backend EC2, RDS PostgreSQL, CloudFront HTTPS & AWS WAF)* — MSSV: `2302700324`
   - **Hà Quang Huy** *(Member 3 – TV3: Multi-Tenant Frontend React, S3/CloudFront CDN & Media Presigned URL)* — MSSV: `2302700150`
 - **Live Workshop & Report (Bilingual EN/VI):** https://huyduck2005.github.io/fcaj-internship-report/
-- **Live Production Web App (CloudFront):** https://dl2uzojz50nh6.cloudfront.net
+- **Live Production Web App (Frontend CloudFront):** https://dl2uzojz50nh6.cloudfront.net
+- **Live Backend API (CloudFront + AWS WAF):** https://d2mihrc22u6swg.cloudfront.net/api/v1
+- **Live Video Demo (5m12s Walkthrough):** https://huyduck2005.github.io/fcaj-internship-report/videos/AstralFood_Live_Demo_VuHuyDuc.mp4
 - **Source Code Repository:** https://github.com/KiroYHR/astral-food
 
 ---
 
-## 1. Problem Statement
+## Problem Statement
 
 In modern multi-tenant food delivery and e-commerce platforms, executing synchronous post-order tasks (generating A4 PDF invoices and sending transactional HTML emails) inside the main checkout API creates four critical engineering challenges:
 
@@ -23,7 +25,7 @@ In modern multi-tenant food delivery and e-commerce platforms, executing synchro
 
 ---
 
-## 2. Proposed Solution
+## Proposed Solution
 
 We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture** on **AWS `ap-southeast-1` (Singapore)** adhering strictly to the **AWS Well-Architected Framework**:
 
@@ -39,20 +41,21 @@ We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture*
 
 ---
 
-## 3. End-to-End Workflow
+## End-to-End Workflow
 
-1. **Order Placement (Frontend → CloudFront → Backend EC2):** Customer submits cart items (`productId`, `quantity`, `deliveryAddress`, optional voucher code) with JWT authentication via `https://dl2uzojz50nh6.cloudfront.net`.
-2. **ACID Persistence (Backend EC2 → Amazon RDS PostgreSQL via SSL):** Backend validates JWT and input, fetches authoritative product prices from PostgreSQL, applies valid discounts, and writes `orders` + `order_items` inside `prisma.$transaction` (auto-rollback on any error).
-3. **Async Event Dispatch (Backend EC2 → Amazon SQS):** Backend publishes an `ORDER_CREATED` JSON payload to `astralfood-orders-queue` and immediately returns `HTTP 201 Created` (`< 50 ms`) to the user.
-4. **Parallel Post-Order Execution (SQS → Unified AWS Lambda):** SQS triggers `astralfood-order-processor` (batch size 10, `ReportBatchItemFailures` enabled). Lambda normalizes the payload and executes two tasks in parallel via `Promise.allSettled`:
-   - **Branch A (Amazon S3):** Renders the watermarked A4 PDF invoice (~6.5 KB) in memory via `PDFKit` and uploads it to `invoices/INV-<orderId>.pdf` (accessible via HTTP 200 through the scoped `PublicReadInvoicesOnly` policy).
+1. **SPA Delivery, Auth & SES Auto-Verify (`① HTTPS SPA`):** Customer, Merchant, or Admin loads the React 19 + TypeScript SPA via Frontend CloudFront (`https://dl2uzojz50nh6.cloudfront.net` → S3 Static Website Hosting). On `POST /auth/register`, EC2 triggers `VerifyEmailIdentityCommand`, polls `GetIdentityVerificationAttributes`, and sends a deduplicated Welcome Email via Amazon SES once verified.
+2. **Direct Media Upload (`⑤ Direct Presigned PUT`):** Merchants request a short-lived (300s) JWT-authenticated S3 Presigned URL from EC2 and upload product images directly from the browser to the S3 Media bucket (`ap-southeast-1`) via CORS-scoped `HTTP PUT`, bypassing EC2 bandwidth.
+3. **Order Placement (`② HTTPS API + JWT` → `③ HTTP :8000`):** Customer submits cart items (`productId`, `quantity`, `deliveryAddress`, optional voucher code) through Backend CloudFront + AWS WAF Free Plan (`d2mihrc22u6swg.cloudfront.net`) to Express on EC2 (`astralfood-ec2-sg`).
+4. **ACID Persistence (EC2 → Amazon RDS PostgreSQL 18.3 via SSL):** Backend validates JWT and input, fetches authoritative product prices from PostgreSQL (`astralfood-rds-sg :5432`), applies valid discounts, and writes `orders` + `order_items` inside `prisma.$transaction` (auto-rollback on any error).
+5. **Async Event Dispatch (`④ Enqueue Order Event` → Amazon SQS):** Backend publishes an `ORDER_CREATED` JSON payload to `astralfood-orders-queue` and immediately returns `HTTP 201 Created` (`< 50 ms`) to the user.
+6. **Parallel Post-Order Execution (SQS → Unified AWS Lambda):** SQS triggers `astralfood-order-processor` (`Batch=10`, `ReportBatchItemFailures` enabled). Lambda normalizes the payload and executes two tasks in parallel via `Promise.allSettled`:
+   - **Branch A (Amazon S3 Invoices):** Renders the watermarked A4 PDF invoice (~6.5 KB) in memory via `PDFKit` and uploads it to `invoices/INV-<orderId>.pdf` (accessible via HTTP 200 through the scoped `PublicReadInvoicesOnly` policy).
    - **Branch B (Amazon SES):** Escapes all dynamic HTML fields and sends the status email with a direct PDF download link. If SES Sandbox rejects an unverified address (`MessageRejected`), the guard logs `WARN [SES][SKIPPED]` and skips retry.
-5. **Order Status Lifecycle & Analytics (Merchant/Admin → RDS → SQS → Lambda):** When a Merchant/Admin updates status via `PATCH /api/v1/orders/:id/status` (RBAC-protected), completed orders update PostgreSQL Analytics dashboards and trigger `ORDER_STATUS_UPDATED` events to refresh the `PAID / COMPLETED` invoice and email customer notifications.
-6. **Observability (Lambda → Amazon CloudWatch):** Execution duration (~1.1s/order), skipped Sandbox warnings, and error traces are recorded in `/aws/lambda/astralfood-order-processor`.
+7. **Order Status Lifecycle, Merchant AI Assistant & Observability:** When a Merchant/Admin updates status via `PATCH /api/v1/orders/:id/status` (RBAC-protected), completed orders update PostgreSQL Analytics dashboards and trigger `ORDER_STATUS_UPDATED` events. Merchants can also invoke the external **Google Gemini AI API (`v1beta`, `flash-lite → flash` cascade + Vietnamese fallback)** from EC2 for menu copy, tags, and pricing suggestions. All Lambda execution metrics (~1.1s/order), Sandbox warnings, and traces are logged to Amazon CloudWatch (`/aws/lambda/astralfood-order-processor`).
 
 ---
 
-## 4. Additional (Optional)
+## Additional (Optional)
 
 - **Live Verification & Automated Test Results:**
   - Backend TV2 Integration Suite: `15/15 PASS`; Lambda Unit Tests (`index.test.js`): `5/5 PASS`; TypeScript build: `0 errors`.
@@ -66,7 +69,7 @@ We designed and deployed a **Hybrid Core + Event-Driven Serverless Architecture*
 
 ---
 
-## 5. Cost
+## Cost
 
 Modeled using **AWS Pricing Calculator** for region **`ap-southeast-1` (Singapore)**:
 
