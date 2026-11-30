@@ -20,7 +20,7 @@ chapter: false
 
 &emsp; **Major:** Information Technology – Software Engineering (SE)
 
-&emsp; **Class / Group:** AWS092026 (First Cloud AI Journey) – Team `GDTW`
+&emsp; **Class / Group:** FCAJ - UMT - Season 1 – Team `GDTW`
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 

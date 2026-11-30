@@ -20,7 +20,7 @@ chapter: false
 
 &emsp; **Ngành:** Công nghệ thông tin – Kỹ thuật phần mềm (SE)
 
-&emsp; **Lớp / Nhóm:** AWS092026 (First Cloud AI Journey) – Nhóm `GDTW`
+&emsp; **Lớp / Nhóm:** FCAJ - UMT - Season 1 – Nhóm `GDTW`
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
