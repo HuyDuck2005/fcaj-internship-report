@@ -18,7 +18,7 @@ pre: " <b> 1.12. </b> "
 | Day | Task Description | Start Date | Completion Date | Reference |
 | :-: | :--- | :-: | :-: | :--- |
 | 2–3 | Trình bày demo và bảo vệ kiến trúc dự án AstralFood cùng nhóm | 07/12/2026 | 08/12/2026 | FCAJ Demo Day |
-| 4–5 | Hoàn thiện báo cáo FCAJ song ngữ (Hugo), summary.md và astralfood-architecture.xml nộp lên FCAJ Portal | 09/12/2026 | 10/12/2026 | FCAJ Submission Portal |
+| 4–5 | Hoàn thiện báo cáo FCAJ song ngữ (Hugo), summary.md và architecture.xml nộp lên FCAJ Portal | 09/12/2026 | 10/12/2026 | FCAJ Submission Portal |
 | 6 | Tổng kết kỳ thực tập, dọn tài nguyên thử nghiệm dư thừa và định hướng phát triển tiếp theo | 11/12/2026 | 11/12/2026 | AWS Budgets |
 
 ### Week 12 Achievements

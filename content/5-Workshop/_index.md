@@ -28,7 +28,7 @@ This workshop is an **original, end-to-end personal implementation** designed, c
 ### Downloadable Attachments & IaC Files
 | Attachment | Description | Download |
 | :--- | :--- | :---: |
-| `astralfood-architecture.xml` | Official draw.io AWS Architecture XML (AWS4 Icons) | [Download XML](/files/astralfood-architecture.xml) |
+| `architecture.xml` | Official draw.io AWS Architecture XML (AWS4 Icons) | [Download XML](/files/architecture.xml) |
 | `astralfood-serverless-cfn.yaml` | AWS CloudFormation Template (SQS + DLQ + S3 + IAM Role + Lambda) | [Download YAML](/files/astralfood-serverless-cfn.yaml) |
 | `deploy-aws.ps1` | PowerShell automation script deploying Lambda to `ap-southeast-1` | [Download Script](/files/deploy-aws.ps1) |
 | `Dockerfile` & `docker-compose.yml` | Backend Node.js/TypeScript + Prisma & PostgreSQL 15 containers | [Dockerfile](/files/Dockerfile) / [Compose](/files/docker-compose.yml) |

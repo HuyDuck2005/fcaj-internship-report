@@ -28,7 +28,7 @@ pre: " <b> 2. </b> "
 
 ## 3. Kiến trúc giải pháp
 
-*(Tải bản vẽ gốc **draw.io XML** chuẩn bộ icon AWS4 chính thức tại: [astralfood-architecture.xml](/files/astralfood-architecture.xml))*
+*(Tải bản vẽ gốc **draw.io XML** chuẩn bộ icon AWS4 chính thức tại: [architecture.xml](/files/architecture.xml))*
 
 ![Kiến trúc xử lý đơn hàng và AWS Event-Driven Serverless](/images/proposal/architecture-serverless.png)
 

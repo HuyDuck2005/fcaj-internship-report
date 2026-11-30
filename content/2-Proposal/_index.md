@@ -27,7 +27,7 @@ pre: " <b> 2. </b> "
 
 ## 3. Solution Architecture
 
-*(Download the editable **draw.io XML** diagram using official AWS4 icons: [astralfood-architecture.xml](/files/astralfood-architecture.xml))*
+*(Download the editable **draw.io XML** diagram using official AWS4 icons: [architecture.xml](/files/architecture.xml))*
 
 ![Order Engine & AWS Event-Driven Serverless Architecture](/images/proposal/architecture-serverless.png)
 

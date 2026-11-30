@@ -28,7 +28,7 @@ Workshop này là **sản phẩm cá nhân do chính em tự thiết kế, lập
 ### Tệp đính kèm & Script triển khai (Attachments)
 | Tệp đính kèm | Mô tả | Tải xuống |
 | :--- | :--- | :---: |
-| `astralfood-architecture.xml` | Sơ đồ kiến trúc AWS chuẩn draw.io XML (dùng AWS4 Architecture Icons) | [Tải XML](/files/astralfood-architecture.xml) |
+| `architecture.xml` | Sơ đồ kiến trúc AWS chuẩn draw.io XML (dùng AWS4 Architecture Icons) | [Tải XML](/files/architecture.xml) |
 | `astralfood-serverless-cfn.yaml` | AWS CloudFormation Template dựng trọn bộ SQS + DLQ + S3 + IAM Role + Lambda | [Tải YAML](/files/astralfood-serverless-cfn.yaml) |
 | `deploy-aws.ps1` | Script PowerShell tự động đóng gói & triển khai Lambda lên AWS `ap-southeast-1` | [Tải Script](/files/deploy-aws.ps1) |
 | `Dockerfile` & `docker-compose.yml` | Đóng gói Backend Node.js/TypeScript + Prisma & PostgreSQL 15 | [Dockerfile](/files/Dockerfile) / [Compose](/files/docker-compose.yml) |

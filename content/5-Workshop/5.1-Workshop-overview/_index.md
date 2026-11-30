@@ -9,7 +9,7 @@ pre: " <b> 5.1. </b> "
 ## Architecture Overview & AWS Well-Architected Alignment
 
 ### 1. AWS Architecture Diagram
-*(Download editable draw.io AWS4 XML diagram: [astralfood-architecture.xml](/files/astralfood-architecture.xml))*
+*(Download editable draw.io AWS4 XML diagram: [architecture.xml](/files/architecture.xml))*
 
 ![Order Engine & AWS Serverless Architecture](/images/proposal/architecture-serverless.png)
 

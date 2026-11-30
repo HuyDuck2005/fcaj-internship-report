@@ -9,7 +9,7 @@ pre: " <b> 5.1. </b> "
 ## Tổng quan kiến trúc & Nguyên tắc AWS Well-Architected
 
 ### 1. Sơ đồ kiến trúc chuẩn AWS (AWS Architecture Diagram)
-*(Tải file sơ đồ gốc draw.io XML chuẩn AWS4 Icons tại [astralfood-architecture.xml](/files/astralfood-architecture.xml))*
+*(Tải file sơ đồ gốc draw.io XML chuẩn AWS4 Icons tại [architecture.xml](/files/architecture.xml))*
 
 ![Kiến trúc xử lý đơn hàng và AWS Serverless](/images/proposal/architecture-serverless.png)
 
