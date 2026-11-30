@@ -1,95 +1,119 @@
-<mxfile host="app.diagrams.net" modified="2026-11-28T14:15:00.000Z" agent="Vu Huy Duc - FCAJ" version="24.7.17" type="device">
-  <diagram id="astralfood-aws-serverless" name="AstralFood AWS Serverless Architecture">
-    <mxGraphModel dx="1440" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="760" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2026-11-30T04:32:00.000Z" agent="Team GDTW - Vu Huy Duc - FCAJ" version="24.7.17" type="device">
+  <diagram id="astralfood-gdtw-aws-architecture" name="AstralFood Team GDTW AWS Architecture">
+    <mxGraphModel dx="1560" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="860" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
         <!-- External Users -->
-        <mxCell id="users" value="Users&#xa;(Customer / Merchant / Admin)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.users;" vertex="1" parent="1">
-          <mxGeometry x="30" y="290" width="60" height="60" as="geometry" />
+        <mxCell id="users" value="Users&#xa;(Customer / Merchant / Admin)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.users;" vertex="1" parent="1">
+          <mxGeometry x="30" y="340" width="60" height="60" as="geometry" />
         </mxCell>
 
         <!-- AWS Cloud Group -->
-        <mxCell id="aws-cloud" value="AWS Cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
-          <mxGeometry x="150" y="30" width="1210" height="690" as="geometry" />
+        <mxCell id="aws-cloud" value="AWS Cloud (Team GDTW – AstralFood)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="150" y="20" width="1380" height="810" as="geometry" />
+        </mxCell>
+
+        <!-- Global Edge & Identity Services (CORRECTLY placed OUTSIDE Region per AWS Standards) -->
+        <mxCell id="cf-fe" value="Amazon CloudFront&#xa;(Frontend SPA CDN&#xa;HTTPS + 403/404 → index.html)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudfront;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="105" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="waf" value="AWS WAF&#xa;(Edge API Protection)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.waf;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="315" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cf-api" value="Amazon CloudFront&#xa;(Backend Custom Origin&#xa;CachingDisabled + AllViewer&#xa;+ X-Origin-Verify)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudfront;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="470" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="iam" value="AWS IAM (Global)&#xa;Least-Privilege Execution Role&#xa;&amp; Team IAM Group" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="60" y="670" width="68" height="68" as="geometry" />
         </mxCell>
 
         <!-- Region ap-southeast-1 Group -->
-        <mxCell id="region" value="ap-southeast-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="aws-cloud">
-          <mxGeometry x="25" y="45" width="1160" height="620" as="geometry" />
+        <mxCell id="region" value="Region: ap-southeast-1 (Singapore)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="aws-cloud">
+          <mxGeometry x="235" y="45" width="1120" height="740" as="geometry" />
         </mxCell>
 
-        <!-- CloudFront -->
-        <mxCell id="cf" value="Amazon CloudFront&#xa;(React 19 SPA CDN)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudfront;" vertex="1" parent="region">
-          <mxGeometry x="45" y="215" width="68" height="68" as="geometry" />
+        <!-- S3 Frontend & Media (TV3) -->
+        <mxCell id="s3-fe" value="Amazon S3 (Frontend &amp; Media)&#xa;React 19 Static Hosting&#xa;+ Presigned URL Direct PUT" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.s3;" vertex="1" parent="region">
+          <mxGeometry x="100" y="60" width="68" height="68" as="geometry" />
         </mxCell>
 
-        <!-- EC2 Backend -->
-        <mxCell id="ec2" value="EC2 Backend API&#xa;(Express + Prisma ACID)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.ec2;" vertex="1" parent="region">
-          <mxGeometry x="235" y="215" width="68" height="68" as="geometry" />
+        <!-- VPC Container -->
+        <mxCell id="vpc" value="Amazon VPC" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" vertex="1" parent="region">
+          <mxGeometry x="30" y="210" width="260" height="500" as="geometry" />
         </mxCell>
 
-        <!-- Private VPC for RDS -->
-        <mxCell id="vpc-priv" value="VPC (Private)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" vertex="1" parent="region">
-          <mxGeometry x="190" y="405" width="160" height="160" as="geometry" />
+        <!-- Public Subnet (EC2) -->
+        <mxCell id="pub-sub" value="Public Subnet (SG: CF Prefix List)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" vertex="1" parent="vpc">
+          <mxGeometry x="20" y="45" width="220" height="190" as="geometry" />
         </mxCell>
 
-        <!-- RDS PostgreSQL -->
-        <mxCell id="rds" value="RDS PostgreSQL&#xa;(ACID Orders DB)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3B48CC;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.rds;" vertex="1" parent="vpc-priv">
-          <mxGeometry x="46" y="42" width="68" height="68" as="geometry" />
+        <mxCell id="ec2" value="Amazon EC2 (t3.micro)&#xa;Node.js / Express + Prisma&#xa;Order Engine ACID (&lt; 50ms)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.ec2;" vertex="1" parent="pub-sub">
+          <mxGeometry x="76" y="45" width="68" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- Private Subnet (RDS) -->
+        <mxCell id="priv-sub" value="Private Subnet (No 0.0.0.0/0)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" vertex="1" parent="vpc">
+          <mxGeometry x="20" y="280" width="220" height="195" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rds" value="Amazon RDS PostgreSQL&#xa;(ACID Transactions&#xa;Port 5432 SG-Restricted)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#3B48CC;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.rds;" vertex="1" parent="priv-sub">
+          <mxGeometry x="76" y="45" width="68" height="68" as="geometry" />
         </mxCell>
 
         <!-- Amazon SQS -->
-        <mxCell id="sqs" value="Amazon SQS&#xa;astralfood-orders-queue" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.sqs;" vertex="1" parent="region">
-          <mxGeometry x="440" y="215" width="68" height="68" as="geometry" />
+        <mxCell id="sqs" value="Amazon SQS&#xa;astralfood-orders-queue&#xa;(ReportBatchItemFailures)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.sqs;" vertex="1" parent="region">
+          <mxGeometry x="415" y="300" width="68" height="68" as="geometry" />
         </mxCell>
 
-        <!-- SQS DLQ -->
-        <mxCell id="dlq" value="SQS DLQ (IaC Prod)&#xa;(Retry &gt; 3)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.sqs;" vertex="1" parent="region">
-          <mxGeometry x="440" y="445" width="68" height="68" as="geometry" />
+        <!-- SQS DLQ (IaC Prod) -->
+        <mxCell id="dlq" value="SQS DLQ (IaC Prod)&#xa;(maxReceiveCount = 3)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.sqs;" vertex="1" parent="region">
+          <mxGeometry x="415" y="540" width="68" height="68" as="geometry" />
         </mxCell>
 
         <!-- Unified Lambda Worker -->
-        <mxCell id="lambda" value="AWS Lambda Worker&#xa;astralfood-order-processor&#xa;(Node.js 22.x | Promise.allSettled)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.lambda;" vertex="1" parent="region">
-          <mxGeometry x="660" y="215" width="68" height="68" as="geometry" />
+        <mxCell id="lambda" value="AWS Lambda (Unified)&#xa;astralfood-order-processor&#xa;(Node.js 22.x | 256 MB | 30s&#xa;Promise.allSettled)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.lambda;" vertex="1" parent="region">
+          <mxGeometry x="655" y="300" width="68" height="68" as="geometry" />
         </mxCell>
 
         <!-- CloudWatch -->
-        <mxCell id="cw" value="Amazon CloudWatch&#xa;(Logs, Metrics; Alarms via IaC)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudwatch;" vertex="1" parent="region">
-          <mxGeometry x="660" y="445" width="68" height="68" as="geometry" />
+        <mxCell id="cw" value="Amazon CloudWatch&#xa;(Logs &amp; Metrics; Alarms IaC)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.cloudwatch;" vertex="1" parent="region">
+          <mxGeometry x="655" y="540" width="68" height="68" as="geometry" />
         </mxCell>
 
-        <!-- Parallel Outputs Box -->
-        <mxCell id="out-box" value="Parallel Serverless Outputs (ReportBatchItemFailures)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#545B64;verticalAlign=top;fontSize=11;fontColor=#232F3E;spacingTop=6;" vertex="1" parent="region">
-          <mxGeometry x="860" y="65" width="265" height="495" as="geometry" />
+        <!-- Parallel Serverless Outputs Box -->
+        <mxCell id="out-box" value="Parallel Serverless Outputs (Promise.allSettled)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#545B64;dashed=1;verticalAlign=top;fontSize=11;fontStyle=1;fontColor=#232F3E;spacingTop=6;" vertex="1" parent="region">
+          <mxGeometry x="855" y="155" width="240" height="390" as="geometry" />
         </mxCell>
 
         <!-- S3 Invoices -->
-        <mxCell id="s3" value="1. Amazon S3&#xa;(Watermarked PDF Invoices&#xa;PublicRead invoices/*; Lifecycle IaC)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.s3;" vertex="1" parent="out-box">
-          <mxGeometry x="98" y="60" width="68" height="68" as="geometry" />
+        <mxCell id="s3-inv" value="1. Amazon S3 (Invoices)&#xa;Watermarked PDF (~6.5 KB)&#xa;PublicRead invoices/*; Lifecycle IaC" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.s3;" vertex="1" parent="out-box">
+          <mxGeometry x="86" y="55" width="68" height="68" as="geometry" />
         </mxCell>
 
         <!-- Amazon SES -->
-        <mxCell id="ses" value="2. Amazon SES&#xa;(6-State HTML Emails&#xa;+ Sandbox MessageRejected Guard)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.simple_email_service;" vertex="1" parent="out-box">
-          <mxGeometry x="98" y="215" width="68" height="68" as="geometry" />
+        <mxCell id="ses" value="2. Amazon SES&#xa;6-State XSS-Safe HTML Emails&#xa;+ Sandbox MessageRejected Guard" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.simple_email_service;" vertex="1" parent="out-box">
+          <mxGeometry x="86" y="230" width="68" height="68" as="geometry" />
         </mxCell>
 
-        <!-- IAM Role -->
-        <mxCell id="iam" value="3. AWS IAM Role&#xa;(Least Privilege: SQS, S3 Put, SES)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="out-box">
-          <mxGeometry x="98" y="370" width="68" height="68" as="geometry" />
-        </mxCell>
-
-        <!-- Arrows -->
-        <mxCell id="e1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="1" source="users" target="cf"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e2" value="POST /orders&#xa;(JWT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="cf" target="ec2"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e3" value="ACID $transaction" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B48CC;strokeWidth=1.5;" edge="1" parent="region" source="ec2" target="rds"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e4" value="SendMessage&#xa;(&lt; 50ms)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="ec2" target="sqs"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e5" value="Failed Msg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;strokeWidth=1.5;" edge="1" parent="region" source="sqs" target="dlq"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e6" value="Poll Batch (10)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="sqs" target="lambda"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e7" value="Logs / Audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#545B64;fontColor=#545B64;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="cw"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e8" value="PutObject PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e9" value="SendEmail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="ses"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- Edges / Data Flows -->
+        <mxCell id="e1" value="HTTPS (SPA)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="1" source="users" target="cf-fe"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="HTTPS (REST API)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="1" source="users" target="waf"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="Static Assets" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7AA116;strokeWidth=1.5;" edge="1" parent="aws-cloud" source="cf-fe" target="s3-fe"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="Filtered" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DD344C;strokeWidth=1.5;" edge="1" parent="aws-cloud" source="waf" target="cf-api"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="HTTP :8000&#xa;+ X-Origin-Verify" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="aws-cloud" source="cf-api" target="ec2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="ACID $transaction" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B48CC;strokeWidth=1.5;" edge="1" parent="vpc" source="ec2" target="rds"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="SendMessage&#xa;(&lt; 50ms)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="ec2" target="sqs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" value="Failed &gt; 3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;strokeWidth=1.5;" edge="1" parent="region" source="sqs" target="dlq"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="Poll Batch (10)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#232F3E;strokeWidth=1.5;" edge="1" parent="region" source="sqs" target="lambda"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="Logs / Metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#545B64;fontColor=#545B64;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="cw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="PutObject PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7AA116;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="s3-inv"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="SendEmail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DD344C;strokeWidth=1.5;" edge="1" parent="region" source="lambda" target="ses"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="Least Privilege Role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#DD344C;fontColor=#DD344C;strokeWidth=1.2;" edge="1" parent="aws-cloud" source="iam" target="lambda"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
